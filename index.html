@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>個人／多人假勤與休假管理系統</title>
   <style>
-    /* ==========================================================================
-       莫蘭迪淺藍色舒適風格 (Morandi Powder Blue) 設計系統
-       ========================================================================== */
+    /* =========================================
+       莫蘭迪淺藍色舒適風格 (Morandi Powder Blue)
+       ========================================= */
     :root {
       --bg-page: #F3F6F9;
       --bg-card: #FFFFFF;
@@ -16,29 +16,28 @@
       --border-strong: #C4D2DE;
 
       --primary: #6B8EAD;
-      --primary-hover: #567694;
-      --primary-soft: #E8EFF5;
+      --primary-hover: #587A98;
+      --primary-light: #E8F0F6;
+      --primary-text: #FFFFFF;
 
       --sage: #7BA096;
-      --sage-hover: #658A80;
-      --sage-soft: #EAF2EF;
-
+      --sage-light: #EBF2F0;
       --sand: #C4A484;
-      --sand-soft: #F7F1EA;
-
+      --sand-light: #F7F1EA;
       --rose: #C28888;
-      --rose-hover: #AA7070;
-      --rose-soft: #F8ECEC;
+      --rose-light: #F7ECEC;
+      --weekend-bg: #EBF0F4;
+      --weekend-text: #64748B;
 
       --text-main: #334155;
-      --text-sub: #64748B;
-      --text-muted: #94A3B8;
+      --text-muted: #64748B;
+      --text-light: #94A3B8;
 
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 9px;
-      --shadow-card: 0 4px 18px rgba(86, 118, 148, 0.07);
-      --shadow-modal: 0 22px 52px rgba(51, 65, 85, 0.18);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 2px 6px rgba(107, 142, 173, 0.08);
+      --shadow-md: 0 6px 18px rgba(107, 142, 173, 0.12);
     }
 
     * {
@@ -48,65 +47,47 @@
     }
 
     body {
-      font-family: system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
       line-height: 1.5;
-      min-height: 100vh;
-      -webkit-font-smoothing: antialiased;
+      padding-bottom: 48px;
     }
 
     .container {
-      max-width: 1140px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 20px 16px 56px;
+      padding: 16px;
     }
 
-    /* --------------------------------------------------------------------------
-       頂部工具列
-       -------------------------------------------------------------------------- */
+    /* Header */
     .app-header {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-card);
-      padding: 16px 20px;
-      margin-bottom: 18px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
+      margin-bottom: 18px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
-      background: var(--primary-soft);
+    .brand h1 {
+      font-size: 1.28rem;
+      font-weight: 700;
       color: var(--primary);
       display: flex;
       align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      gap: 8px;
     }
 
-    .brand-title h1 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--text-main);
-      letter-spacing: 0.01em;
-    }
-
-    .brand-title p {
-      font-size: 0.78rem;
-      color: var(--text-sub);
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2px;
     }
 
     .header-controls {
@@ -116,8 +97,8 @@
       gap: 8px;
     }
 
-    .control-pill {
-      display: inline-flex;
+    .control-group {
+      display: flex;
       align-items: center;
       gap: 6px;
       background: var(--bg-subtle);
@@ -126,109 +107,65 @@
       padding: 4px 8px;
     }
 
-    .control-pill label {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--text-sub);
+    .control-group label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
       white-space: nowrap;
     }
 
-    .control-pill select {
-      border: none;
-      background: transparent;
-      padding: 4px 4px;
-      font-weight: 700;
-      color: var(--text-main);
-      box-shadow: none;
-    }
-
-    .year-stepper {
-      display: inline-flex;
-      align-items: center;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 2px 4px;
-      gap: 2px;
-    }
-
-    .year-stepper button {
-      border: none;
-      background: transparent;
-      color: var(--text-sub);
-      width: 26px;
-      height: 28px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 1rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.15s, color 0.15s;
-    }
-
-    .year-stepper button:hover {
-      background: var(--primary-soft);
-      color: var(--primary-hover);
-    }
-
-    .year-stepper input {
-      width: 60px;
-      border: none;
-      background: transparent;
-      text-align: center;
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: var(--text-main);
-      padding: 4px 2px;
-      box-shadow: none;
-    }
-
-    /* 移除數字輸入框預設上下箭頭（僅年度欄） */
-    .year-stepper input::-webkit-outer-spin-button,
-    .year-stepper input::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-    .year-stepper input[type="number"] {
-      -moz-appearance: textfield;
-    }
-
-    /* --------------------------------------------------------------------------
-       表單與按鈕元件
-       -------------------------------------------------------------------------- */
     select, input[type="text"], input[type="number"], input[type="date"], textarea {
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.92rem;
       color: var(--text-main);
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      background: #fff;
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
-      padding: 8px 11px;
+      padding: 7px 10px;
       outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     select:focus, input:focus, textarea:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(107, 142, 173, 0.18);
+      box-shadow: 0 0 0 3px rgba(107, 142, 173, 0.16);
     }
 
+    .control-group select {
+      border: none;
+      background: transparent;
+      padding: 4px 6px;
+      font-weight: 600;
+    }
+
+    .year-switcher {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .year-switcher input {
+      width: 68px;
+      text-align: center;
+      border: none;
+      background: transparent;
+      font-weight: 700;
+      padding: 4px 2px;
+    }
+
+    /* Buttons */
     .btn {
-      font-family: inherit;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
-      font-size: 0.84rem;
+      font-family: inherit;
+      font-size: 0.86rem;
       font-weight: 600;
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
       cursor: pointer;
-      text-decoration: none;
-      transition: background-color 0.15s, border-color 0.15s, transform 0.08s;
+      transition: background 0.18s, transform 0.08s, border-color 0.18s;
       white-space: nowrap;
     }
 
@@ -238,188 +175,125 @@
 
     .btn-primary {
       background: var(--primary);
-      color: #FFFFFF;
+      color: var(--primary-text);
     }
     .btn-primary:hover {
       background: var(--primary-hover);
     }
 
-    .btn-soft {
-      background: var(--primary-soft);
-      color: var(--primary-hover);
-      border-color: #D2DFEB;
-    }
-    .btn-soft:hover {
-      background: #DCE7F1;
-    }
-
-    .btn-sage {
-      background: var(--sage-soft);
-      color: #466B61;
-      border-color: #CDE0DA;
-    }
-    .btn-sage:hover {
-      background: #DCEAE5;
-    }
-
-    .btn-sand {
-      background: var(--sand-soft);
-      color: #846648;
-      border-color: #E7D8C9;
-    }
-    .btn-sand:hover {
-      background: #EFE4D8;
-    }
-
-    .btn-rose {
-      background: var(--rose-soft);
-      color: #965959;
-      border-color: #E8D0D0;
-    }
-    .btn-rose:hover {
-      background: #F1DDDD;
-    }
-
-    .btn-outline {
-      background: var(--bg-card);
-      color: var(--text-sub);
-      border-color: var(--border);
-    }
-    .btn-outline:hover {
+    .btn-secondary {
       background: var(--bg-subtle);
       color: var(--text-main);
       border-color: var(--border-strong);
     }
+    .btn-secondary:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-sage {
+      background: var(--sage-light);
+      color: #496D63;
+      border-color: #C7DCD6;
+    }
+    .btn-sage:hover {
+      background: #DCE9E5;
+    }
+
+    .btn-sand {
+      background: var(--sand-light);
+      color: #8A6D4F;
+      border-color: #E3D3C1;
+    }
+    .btn-sand:hover {
+      background: #EDE1D3;
+    }
+
+    .btn-danger {
+      background: var(--rose-light);
+      color: #9F5D5D;
+      border-color: #E4CACA;
+    }
+    .btn-danger:hover {
+      background: #EEDBDB;
+    }
 
     .btn-sm {
-      padding: 5px 10px;
-      font-size: 0.78rem;
-      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 0.8rem;
     }
 
-    .btn-xs {
+    .btn-icon {
       padding: 4px 8px;
-      font-size: 0.74rem;
-      border-radius: 7px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-icon:hover {
+      background: var(--primary-light);
+      color: var(--primary);
     }
 
-    /* --------------------------------------------------------------------------
-       KPI 摘要卡片
-       -------------------------------------------------------------------------- */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
-    .kpi-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-card);
-      padding: 16px 18px;
+    /* Toolbar */
+    .toolbar {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .kpi-label {
-      font-size: 0.79rem;
-      font-weight: 600;
-      color: var(--text-sub);
-      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
-    .kpi-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-    }
-
-    .kpi-value {
-      font-size: 1.9rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin: 6px 0 4px;
-      letter-spacing: -0.02em;
-    }
-
-    .kpi-value span {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-sub);
-      margin-left: 4px;
-    }
-
-    .kpi-sub {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    .kpi-remaining .kpi-value {
-      color: #466B61;
-    }
-    .kpi-remaining.is-over .kpi-value {
-      color: #965959;
-    }
-
-    /* --------------------------------------------------------------------------
-       導覽頁籤
-       -------------------------------------------------------------------------- */
     .tabs {
-      display: inline-flex;
+      display: flex;
       flex-wrap: wrap;
       gap: 6px;
       background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 13px;
       padding: 5px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow-card);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
     }
 
     .tab-btn {
-      font-family: inherit;
-      font-size: 0.87rem;
-      font-weight: 600;
-      color: var(--text-sub);
-      background: transparent;
+      padding: 7px 14px;
       border: none;
-      border-radius: 9px;
-      padding: 8px 18px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
       cursor: pointer;
-      transition: background-color 0.15s, color 0.15s;
-    }
-
-    .tab-btn:hover {
-      background: var(--bg-subtle);
-      color: var(--text-main);
+      transition: all 0.18s;
     }
 
     .tab-btn.active {
       background: var(--primary);
-      color: #FFFFFF;
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(107, 142, 173, 0.25);
     }
 
-    .tab-panel {
-      display: none;
-    }
-    .tab-panel.active {
-      display: block;
+    .tab-btn:not(.active):hover {
+      background: var(--primary-light);
+      color: var(--primary);
     }
 
-    /* --------------------------------------------------------------------------
-       卡片與表單網格
-       -------------------------------------------------------------------------- */
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Cards & Grid */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-card);
-      padding: 20px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
       margin-bottom: 16px;
     }
 
@@ -429,248 +303,222 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .card-title {
-      font-size: 1.02rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: var(--text-main);
     }
 
-    .card-desc {
-      font-size: 0.8rem;
-      color: var(--text-sub);
-      margin-top: 2px;
-    }
-
-    .form-grid {
+    .summary-grid {
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 12px;
-      align-items: end;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
     }
 
-    .col-3 { grid-column: span 3; }
-    .col-4 { grid-column: span 4; }
-    .col-6 { grid-column: span 6; }
-    .col-9 { grid-column: span 9; }
-    .col-12 { grid-column: span 12; }
-
-    .field label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-sub);
-      margin-bottom: 5px;
-    }
-
-    .field input, .field select, .field textarea {
-      width: 100%;
-    }
-
-    /* 時段選擇器 */
-    .pill-group {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .pill-option {
-      position: relative;
-    }
-
-    .pill-option input {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .pill-option span {
-      display: block;
-      text-align: center;
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 8px 6px;
-      border-radius: var(--radius-sm);
+    .stat-card {
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      background: var(--bg-subtle);
-      color: var(--text-sub);
-      cursor: pointer;
-      transition: all 0.15s;
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
     }
 
-    .pill-option input:checked + span {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      color: var(--primary-hover);
+    .stat-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--primary);
     }
 
-    /* --------------------------------------------------------------------------
-       假別進度條清單
-       -------------------------------------------------------------------------- */
-    .progress-grid {
+    .stat-card.sage::before { background: var(--sage); }
+    .stat-card.sand::before { background: var(--sand); }
+    .stat-card.rose::before { background: var(--rose); }
+
+    .stat-label {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 4px 0 2px;
+    }
+
+    .stat-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Progress Bars */
+    .cat-progress-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
     }
 
-    .cat-card {
+    .cat-progress-item {
+      background: var(--bg-subtle);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 14px 16px;
-      background: var(--bg-subtle);
+      padding: 12px 14px;
     }
 
-    .cat-card-top {
+    .cat-progress-top {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
       gap: 8px;
-      margin-bottom: 10px;
     }
 
-    .cat-name-wrap {
-      display: flex;
-      flex-wrap: wrap;
+    .cat-badge {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-      min-width: 0;
+      font-weight: 700;
+      font-size: 0.92rem;
     }
 
     .color-dot {
-      width: 11px;
-      height: 11px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      flex-shrink: 0;
       display: inline-block;
+      flex-shrink: 0;
     }
-
-    .cat-name {
-      font-size: 0.93rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .badge-primary { background: var(--primary-soft); color: var(--primary-hover); }
-    .badge-sage { background: var(--sage-soft); color: #466B61; }
-    .badge-sand { background: var(--sand-soft); color: #846648; }
-    .badge-rose { background: var(--rose-soft); color: #965959; }
-    .badge-neutral { background: #E9EEF3; color: var(--text-sub); }
 
     .progress-track {
-      width: 100%;
       height: 8px;
-      background: #E2EAF1;
-      border-radius: 999px;
+      background: #E2E9EF;
+      border-radius: 99px;
       overflow: hidden;
-      margin-bottom: 8px;
+      margin: 8px 0 6px;
     }
 
     .progress-fill {
       height: 100%;
-      border-radius: 999px;
+      border-radius: 99px;
       transition: width 0.3s ease;
     }
 
-    .cat-meta {
+    .cat-progress-meta {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      font-size: 0.76rem;
-      color: var(--text-sub);
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      gap: 4px;
     }
 
-    /* --------------------------------------------------------------------------
-       資料表格
-       -------------------------------------------------------------------------- */
-    .filter-bar {
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-field label {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .range-preview-box {
+      background: var(--primary-light);
+      border: 1px solid #C9DAE8;
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      color: #415F7A;
+      margin-top: 12px;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
+    /* Tables */
     .table-wrap {
       overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 680px;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
     }
 
-    thead {
-      background: var(--bg-subtle);
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
       border-bottom: 1px solid var(--border);
     }
 
     th {
-      text-align: left;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--text-sub);
-      padding: 11px 14px;
-      white-space: nowrap;
-    }
-
-    td {
-      padding: 11px 14px;
-      border-bottom: 1px solid #EEF3F7;
-      color: var(--text-main);
-      vertical-align: middle;
-    }
-
-    tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    tbody tr:hover {
-      background: #FAFBFD;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 36px 16px;
+      background: var(--bg-subtle);
       color: var(--text-muted);
-      font-size: 0.88rem;
-    }
-
-    .actions-cell {
-      text-align: right;
+      font-weight: 700;
+      font-size: 0.82rem;
       white-space: nowrap;
     }
 
-    .actions-cell > * {
-      margin-left: 4px;
+    tr:hover td {
+      background: #F9FBFD;
     }
 
-    /* --------------------------------------------------------------------------
-       互動式月曆
-       -------------------------------------------------------------------------- */
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .pill.carry {
+      background: var(--sand-light);
+      color: #8A6D4F;
+    }
+
+    .pill.warn {
+      background: var(--rose-light);
+      color: #9F5D5D;
+    }
+
+    .pill.sage {
+      background: var(--sage-light);
+      color: #496D63;
+    }
+
+    /* Calendar */
     .cal-header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .cal-nav {
@@ -679,12 +527,12 @@
       gap: 8px;
     }
 
-    .cal-title {
-      font-size: 1.08rem;
+    .cal-month-title {
+      font-size: 1.15rem;
       font-weight: 700;
-      color: var(--text-main);
       min-width: 120px;
       text-align: center;
+      color: var(--primary);
     }
 
     .cal-grid {
@@ -695,203 +543,143 @@
 
     .cal-weekday {
       text-align: center;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      color: var(--text-sub);
+      color: var(--text-muted);
       padding: 6px 0;
     }
 
+    .cal-weekday.weekend {
+      color: var(--primary);
+    }
+
     .cal-cell {
-      min-height: 92px;
+      min-height: 88px;
+      background: #FFFFFF;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--bg-card);
-      padding: 7px;
+      border-radius: var(--radius-sm);
+      padding: 6px;
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.08s;
       display: flex;
       flex-direction: column;
       gap: 4px;
-      cursor: pointer;
-      transition: border-color 0.15s, background-color 0.15s, transform 0.08s;
       position: relative;
     }
 
     .cal-cell:hover {
       border-color: var(--primary);
-      background: #F6F9FC;
+      box-shadow: 0 3px 10px rgba(107, 142, 173, 0.14);
+      z-index: 2;
     }
 
-    .cal-cell.is-empty {
-      background: var(--bg-subtle);
-      border-color: #EEF2F6;
+    .cal-cell.empty {
+      background: transparent;
+      border-color: transparent;
       cursor: default;
     }
-    .cal-cell.is-empty:hover {
-      border-color: #EEF2F6;
-      background: var(--bg-subtle);
+    .cal-cell.empty:hover {
+      box-shadow: none;
     }
 
-    .cal-cell.is-today {
-      border-color: var(--primary);
-      box-shadow: inset 0 0 0 1px var(--primary);
+    .cal-cell.weekend {
+      background: var(--weekend-bg);
     }
 
-    .cal-day-row {
+    .cal-cell.holiday {
+      background: var(--rose-light);
+      border-color: #E7CECE;
+    }
+
+    .cal-cell.today {
+      border: 2px solid var(--primary);
+    }
+
+    .cal-date-row {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      gap: 2px;
     }
 
     .cal-day-num {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-sub);
-    }
-
-    .cal-cell.is-today .cal-day-num {
-      color: var(--primary-hover);
+      font-size: 0.86rem;
       font-weight: 700;
+      color: var(--text-main);
     }
 
-    .cal-add-hint {
-      opacity: 0;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--primary);
-      transition: opacity 0.15s;
+    .cal-cell.weekend .cal-day-num {
+      color: var(--weekend-text);
     }
 
-    .cal-cell:hover .cal-add-hint {
-      opacity: 1;
+    .cal-cell.holiday .cal-day-num {
+      color: #9F5D5D;
     }
 
-    .cal-pill {
-      font-size: 0.71rem;
-      font-weight: 600;
-      padding: 2px 6px;
-      border-radius: 6px;
-      color: #FFFFFF;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* 週末與國定假日樣式（不計入個人扣假） */
-    .cal-cell.is-weekend {
-      background: #EBF0F4;
-      border-color: #D5E0E8;
-    }
-    .cal-cell.is-weekend:hover {
-      background: #E2E9EF;
-      border-color: var(--primary);
-    }
-
-    .cal-cell.is-holiday {
-      background: #F7ECEC;
-      border-color: #E8D2D2;
-    }
-    .cal-cell.is-holiday:hover {
-      background: #F2E2E2;
-      border-color: var(--rose);
-    }
-
-    .cal-tag-weekend {
-      font-size: 0.65rem;
-      font-weight: 700;
-      color: #7A93A8;
-      background: rgba(255, 255, 255, 0.72);
-      padding: 1px 5px;
-      border-radius: 5px;
-      line-height: 1.2;
-    }
-
-    .cal-holiday-label {
+    .cal-rest-tag {
       font-size: 0.68rem;
+      padding: 0 4px;
+      border-radius: 4px;
+      background: rgba(100, 116, 139, 0.14);
+      color: var(--weekend-text);
+      font-weight: 600;
+    }
+
+    .cal-holiday-name {
+      font-size: 0.68rem;
+      color: #9F5D5D;
       font-weight: 700;
-      color: var(--rose);
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid #EAD4D4;
-      padding: 1px 5px;
-      border-radius: 5px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .cal-weekday.is-weekend-head {
-      color: var(--primary);
+    .cal-event {
+      font-size: 0.72rem;
+      padding: 2px 5px;
+      border-radius: 4px;
+      color: #fff;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .cal-legend {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 14px;
-      padding: 10px 14px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      font-size: 0.78rem;
-      color: var(--text-sub);
-    }
-
-    .cal-legend-items {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       gap: 14px;
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      align-items: center;
     }
 
-    .cal-legend-item {
+    .legend-item {
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
 
-    .legend-swatch {
+    .legend-box {
       width: 14px;
       height: 14px;
       border-radius: 4px;
-      border: 1px solid transparent;
+      border: 1px solid var(--border-strong);
       display: inline-block;
     }
 
-    /* --------------------------------------------------------------------------
-       色票與 Modal 彈窗
-       -------------------------------------------------------------------------- */
-    .swatch-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 4px;
-    }
-
-    .swatch-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 2px solid transparent;
-      cursor: pointer;
-      transition: transform 0.12s, box-shadow 0.12s;
-    }
-
-    .swatch-btn.selected {
-      transform: scale(1.1);
-      border-color: var(--text-main);
-      box-shadow: 0 0 0 2px #FFFFFF inset;
-    }
-
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(51, 65, 85, 0.36);
+      background: rgba(51, 65, 85, 0.35);
       backdrop-filter: blur(2px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
       z-index: 1000;
+      padding: 16px;
     }
 
     .modal-backdrop.open {
@@ -902,344 +690,244 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-modal);
       width: 100%;
       max-width: 500px;
       max-height: 90vh;
       overflow-y: auto;
-      padding: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
     }
 
     .modal-header {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
     }
 
     .modal-title {
-      font-size: 1.06rem;
+      font-size: 1.08rem;
       font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .modal-close {
-      background: transparent;
-      border: none;
-      font-size: 1.4rem;
-      color: var(--text-sub);
-      cursor: pointer;
-      line-height: 1;
-      padding: 2px 7px;
-      border-radius: 8px;
-    }
-
-    .modal-close:hover {
-      background: var(--bg-subtle);
-      color: var(--text-main);
+      color: var(--primary);
     }
 
     .modal-footer {
       display: flex;
-      flex-wrap: wrap;
       justify-content: flex-end;
       gap: 8px;
-      margin-top: 18px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
     }
 
-    .list-item {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 11px 13px;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      background: var(--bg-subtle);
-      margin-bottom: 8px;
-    }
-
-    .list-item.is-active {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .checkbox-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      color: var(--text-main);
-      padding: 6px 0;
-    }
-
-    .checkbox-row input {
-      width: 16px;
-      height: 16px;
-      accent-color: var(--primary);
-    }
-
-    .divider {
-      height: 1px;
-      background: var(--border);
-      margin: 14px 0;
-    }
-
-    /* --------------------------------------------------------------------------
-       Toast 提示訊息
-       -------------------------------------------------------------------------- */
-    .toast-container {
+    /* Toast */
+    .toast {
       position: fixed;
       bottom: 20px;
       right: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      z-index: 2000;
-      max-width: 340px;
-    }
-
-    .toast {
       background: var(--text-main);
-      color: #FFFFFF;
-      font-size: 0.84rem;
-      font-weight: 500;
-      padding: 11px 16px;
-      border-radius: 12px;
-      box-shadow: 0 10px 26px rgba(51, 65, 85, 0.22);
-      animation: toastIn 0.2s ease;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      z-index: 2000;
     }
 
-    .toast.success { background: #567B71; }
-    .toast.warning { background: #9C7A58; }
-    .toast.error   { background: #9E6262; }
-
-    @keyframes toastIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to   { opacity: 1; transform: translateY(0); }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    /* --------------------------------------------------------------------------
-       響應式排版 (RWD)
-       -------------------------------------------------------------------------- */
-    @media (max-width: 920px) {
-      .kpi-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .progress-grid {
-        grid-template-columns: 1fr;
-      }
-      .col-3, .col-4 {
-        grid-column: span 6;
-      }
-      .col-9 {
-        grid-column: span 12;
-      }
+    .hidden { display: none !important; }
+
+    .day-rec-item {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    @media (max-width: 620px) {
-      .container {
-        padding: 12px 10px 44px;
-      }
-      .app-header {
-        padding: 14px;
-      }
-      .kpi-grid {
-        gap: 10px;
-      }
-      .kpi-value {
-        font-size: 1.55rem;
-      }
-      .col-3, .col-4, .col-6, .col-9 {
-        grid-column: span 12;
-      }
-      .tabs {
-        width: 100%;
-      }
-      .tab-btn {
-        flex: 1;
-        padding: 8px 6px;
-        font-size: 0.8rem;
-        text-align: center;
-      }
-      .cal-cell {
-        min-height: 64px;
-        padding: 4px;
-      }
-      .cal-pill {
-        font-size: 0.62rem;
-        padding: 1px 4px;
-      }
-      .cal-add-hint {
-        display: none;
-      }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 10px; }
+      .app-header { padding: 14px; }
+      .cal-cell { min-height: 62px; padding: 4px; }
+      .cal-event { font-size: 0.65rem; padding: 1px 3px; }
+      .cal-rest-tag { display: none; }
+      .stat-value { font-size: 1.4rem; }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- 頂部導覽與工具列 -->
+    <!-- Header -->
     <header class="app-header">
       <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="18" rx="3" ry="3"></rect>
-            <line x1="16" y1="2" x2="16" y2="6"></line>
-            <line x1="8" y1="2" x2="8" y2="6"></line>
-            <line x1="3" y1="10" x2="21" y2="10"></line>
-            <path d="M8 15h.01M12 15h.01M16 15h.01"></path>
-          </svg>
-        </div>
-        <div class="brand-title">
-          <h1>個人／多人假勤與休假管理系統</h1>
-          <p>莫蘭迪淺藍舒適版 · 本機自動永久保存</p>
-        </div>
+        <h1>📅 假勤與休假管理系統</h1>
+        <p>莫蘭迪淺藍版・資料自動儲存於瀏覽器・支援多人與區間連續登記</p>
       </div>
-
       <div class="header-controls">
-        <div class="control-pill">
-          <label for="personSelect">人員</label>
-          <select id="personSelect"></select>
+        <div class="control-group">
+          <label for="userSelect">👤 人員</label>
+          <select id="userSelect"></select>
+          <button class="btn-icon" id="manageUsersBtn" title="管理人員">⚙️</button>
         </div>
-        <button class="btn btn-soft btn-sm" id="btnManagePeople">管理人員</button>
-
-        <div class="year-stepper" title="切換年度（無年份上限）">
-          <button type="button" id="btnYearPrev" aria-label="上一年">‹</button>
-          <input type="number" id="yearInput" min="1900" max="2999" value="2026" aria-label="年度" />
-          <button type="button" id="btnYearNext" aria-label="下一年">›</button>
+        <div class="control-group year-switcher">
+          <button class="btn-icon" id="prevYearBtn" title="上一年度">‹</button>
+          <input type="number" id="yearInput" min="2000" max="2100" value="2026" />
+          <span style="font-size:0.82rem;color:var(--text-muted);font-weight:600;">年</span>
+          <button class="btn-icon" id="nextYearBtn" title="下一年度">›</button>
         </div>
-
-        <button class="btn btn-sage btn-sm" id="btnCopySummary">複製摘要</button>
-        <button class="btn btn-soft btn-sm" id="btnExportIcs" title="下載標準 .ics 行事曆檔，可匯入 Google 月曆">匯出 .ics</button>
-        <button class="btn btn-outline btn-sm" id="btnExportJson">匯出 JSON</button>
-        <button class="btn btn-outline btn-sm" id="btnImportJson">匯入 JSON</button>
-        <input type="file" id="importFileInput" accept=".json,application/json" style="display:none" />
       </div>
     </header>
 
-    <!-- 摘要 KPI 卡片 -->
-    <section class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-label">
-          <span>總可用額度</span>
-          <span class="kpi-dot" style="background: var(--primary);"></span>
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <nav class="tabs">
+        <button class="tab-btn active" data-tab="dashboard">總覽與登記</button>
+        <button class="tab-btn" data-tab="calendar">互動式月曆</button>
+        <button class="tab-btn" data-tab="records">休假明細</button>
+        <button class="tab-btn" data-tab="settings">假別與假日設定</button>
+      </nav>
+      <div class="action-bar">
+        <button class="btn btn-sage btn-sm" id="copySummaryBtn">📋 複製摘要 (LINE)</button>
+        <button class="btn btn-secondary btn-sm" id="exportIcsBtn">📆 匯出 .ics</button>
+        <button class="btn btn-secondary btn-sm" id="exportJsonBtn">⬇️ 匯出備份</button>
+        <button class="btn btn-secondary btn-sm" id="importJsonBtn">⬆️ 匯入備份</button>
+        <input type="file" id="importFileInput" accept=".json" class="hidden" />
+      </div>
+    </div>
+
+    <!-- TAB 1: Dashboard & Quick Add -->
+    <section id="tab-dashboard">
+      <div class="summary-grid" id="summaryCards"></div>
+
+      <!-- Quick Add Leave (Single or Range) -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">➕ 快速登記休假（支援單天／區間連續排休）</div>
+          <span style="font-size:0.78rem;color:var(--text-muted);">排休制：連續登記包含六日與國定假日，不自動略過</span>
         </div>
-        <div class="kpi-value" id="kpiTotalAvailable">0<span>天</span></div>
-        <div class="kpi-sub" id="kpiAvailableBreakdown">含前年餘假 0 天</div>
+        <form id="quickAddForm">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="qaStartDate">開始日期</label>
+              <input type="date" id="qaStartDate" required />
+            </div>
+            <div class="form-field">
+              <label for="qaEndDate">結束日期（單天同開始日）</label>
+              <input type="date" id="qaEndDate" required />
+            </div>
+            <div class="form-field">
+              <label for="qaCategory">假別</label>
+              <select id="qaCategory" required></select>
+            </div>
+            <div class="form-field" id="qaSingleSlotWrap">
+              <label for="qaSingleSlot">休假時段</label>
+              <select id="qaSingleSlot">
+                <option value="full">全天 (1.0 天)</option>
+                <option value="am">上半天 (0.5 天)</option>
+                <option value="pm">下半天 (0.5 天)</option>
+              </select>
+            </div>
+            <div class="form-field hidden" id="qaStartSlotWrap">
+              <label for="qaStartSlot">第一天時段</label>
+              <select id="qaStartSlot">
+                <option value="full">全天 (1.0 天)</option>
+                <option value="pm">下半天 (0.5 天)</option>
+              </select>
+            </div>
+            <div class="form-field hidden" id="qaEndSlotWrap">
+              <label for="qaEndSlot">最後一天時段</label>
+              <select id="qaEndSlot">
+                <option value="full">全天 (1.0 天)</option>
+                <option value="am">上半天 (0.5 天)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="qaNote">備註（選填）</label>
+              <input type="text" id="qaNote" placeholder="例如：返鄉、出遊、排休" />
+            </div>
+            <div class="form-field">
+              <button type="submit" class="btn btn-primary" style="width:100%;">儲存登記</button>
+            </div>
+          </div>
+          <div class="range-preview-box" id="qaPreviewBox">
+            <span id="qaPreviewText">預計登記：1 天</span>
+            <span id="qaConflictWarn" style="color:#9F5D5D;font-weight:700;"></span>
+          </div>
+        </form>
       </div>
 
-      <div class="kpi-card">
-        <div class="kpi-label">
-          <span>已休天數</span>
-          <span class="kpi-dot" style="background: var(--sand);"></span>
+      <!-- Category Progress -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📊 各假別額度與剩餘天數</div>
+          <button class="btn btn-sand btn-sm" id="dashGoSettingsBtn">⚙️ 調整額度 / 前年餘假</button>
         </div>
-        <div class="kpi-value" id="kpiUsedDays">0<span>天</span></div>
-        <div class="kpi-sub" id="kpiUsedNote">僅統計計入總額度假別</div>
-      </div>
-
-      <div class="kpi-card kpi-remaining" id="kpiRemainingCard">
-        <div class="kpi-label">
-          <span>剩餘天數</span>
-          <span class="kpi-dot" id="kpiRemainingDot" style="background: var(--sage);"></span>
-        </div>
-        <div class="kpi-value" id="kpiRemainingDays">0<span>天</span></div>
-        <div class="kpi-sub" id="kpiRemainingHint">年度額度充足</div>
-      </div>
-
-      <div class="kpi-card">
-        <div class="kpi-label">
-          <span>紀錄筆數</span>
-          <span class="kpi-dot" style="background: var(--text-muted);"></span>
-        </div>
-        <div class="kpi-value" id="kpiRecordCount">0<span>筆</span></div>
-        <div class="kpi-sub" id="kpiRecordYearNote">2026 年度紀錄</div>
+        <div class="cat-progress-grid" id="categoryProgressGrid"></div>
       </div>
     </section>
 
-    <!-- 頁籤切換 -->
-    <nav class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="dashboard" role="tab">儀表板與登記</button>
-      <button class="tab-btn" data-tab="calendar" role="tab">互動式月曆</button>
-      <button class="tab-btn" data-tab="settings" role="tab">假別與額度設定</button>
-    </nav>
-
-    <!-- 頁籤 1：儀表板與登記 -->
-    <main id="tab-dashboard" class="tab-panel active">
-      <!-- 新增休假紀錄 -->
-      <section class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">新增休假紀錄</h2>
-            <p class="card-desc">支援全天 (1.0)、上半天 (0.5)、下半天 (0.5)，自動偵測同日期時段衝突。</p>
+    <!-- TAB 2: Interactive Calendar -->
+    <section id="tab-calendar" class="hidden">
+      <div class="card">
+        <div class="cal-header">
+          <div class="cal-nav">
+            <button class="btn btn-secondary btn-sm" id="calPrevMonthBtn">‹ 上月</button>
+            <div class="cal-month-title" id="calMonthTitle">2026 年 1 月</div>
+            <button class="btn btn-secondary btn-sm" id="calNextMonthBtn">下月 ›</button>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button class="btn btn-secondary btn-sm" id="calTodayBtn">回到本月</button>
+            <span style="font-size:0.8rem;color:var(--text-muted);">點選任何日期可直接新增或編輯</span>
           </div>
         </div>
-
-        <form id="addRecordForm" class="form-grid">
-          <div class="field col-3">
-            <label for="recDate">休假日期</label>
-            <input type="date" id="recDate" required />
-          </div>
-
-          <div class="field col-3">
-            <label for="recType">假別</label>
-            <select id="recType" required></select>
-          </div>
-
-          <div class="field col-6">
-            <label>休假時段</label>
-            <div class="pill-group">
-              <label class="pill-option">
-                <input type="radio" name="recSession" value="full" checked />
-                <span>全天 (1.0)</span>
-              </label>
-              <label class="pill-option">
-                <input type="radio" name="recSession" value="am" />
-                <span>上半天 (0.5)</span>
-              </label>
-              <label class="pill-option">
-                <input type="radio" name="recSession" value="pm" />
-                <span>下半天 (0.5)</span>
-              </label>
-            </div>
-          </div>
-
-          <div class="field col-9">
-            <label for="recNote">備註說明（選填）</label>
-            <input type="text" id="recNote" placeholder="例如：返鄉探親、處理私事、看診..." />
-          </div>
-
-          <div class="field col-3">
-            <button type="submit" class="btn btn-primary" style="width:100%; height:38px;">登記休假</button>
-          </div>
-        </form>
-      </section>
-
-      <!-- 各假別進度總覽 -->
-      <section class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">各假別使用進度</h2>
-            <p class="card-desc">總可用額度 = 前年度餘假 + 今年度額度</p>
-          </div>
-          <button class="btn btn-outline btn-sm" id="btnGoSettings">調整假別與餘假</button>
+        <div class="cal-grid" id="calWeekdays"></div>
+        <div class="cal-grid" id="calDaysGrid"></div>
+        <div class="cal-legend">
+          <span class="legend-item"><span class="legend-box" style="background:var(--weekend-bg);"></span> 週末例假（排休可登記，不自動略過）</span>
+          <span class="legend-item"><span class="legend-box" style="background:var(--rose-light);border-color:#E7CECE;"></span> 國定假日（內建 2025–2027 台灣假日）</span>
+          <span class="legend-item"><span class="legend-box" style="background:var(--primary);"></span> 已登記休假</span>
         </div>
-        <div id="leaveProgressGrid" class="progress-grid"></div>
-      </section>
+      </div>
+    </section>
 
-      <!-- 休假紀錄明細表 -->
-      <section class="card">
+    <!-- TAB 3: Records Table -->
+    <section id="tab-records" class="hidden">
+      <div class="card">
         <div class="card-header">
-          <div>
-            <h2 class="card-title">休假紀錄明細</h2>
-            <p class="card-desc">支援依假別與關鍵字篩選，並可直接加入 Google 月曆、編輯或刪除。</p>
-          </div>
-          <div class="filter-bar">
-            <select id="filterType" aria-label="篩選假別">
-              <option value="">全部假別</option>
+          <div class="card-title">📝 年度休假明細</div>
+          <div class="filter-bar" style="margin-bottom:0;">
+            <select id="filterCatSelect"><option value="">全部假別</option></select>
+            <select id="filterSlotSelect">
+              <option value="">全部時段</option>
+              <option value="full">全天</option>
+              <option value="am">上半天</option>
+              <option value="pm">下半天</option>
             </select>
-            <input type="text" id="filterKeyword" placeholder="搜尋日期或備註..." style="width:185px;" />
+            <input type="text" id="filterSearchInput" placeholder="搜尋日期或備註..." style="width:170px;" />
           </div>
         </div>
         <div class="table-wrap">
@@ -1247,6 +935,7 @@
             <thead>
               <tr>
                 <th>日期</th>
+                <th>星期</th>
                 <th>假別</th>
                 <th>時段</th>
                 <th>天數</th>
@@ -1257,75 +946,25 @@
             <tbody id="recordsTableBody"></tbody>
           </table>
         </div>
-      </section>
-    </main>
-
-    <!-- 頁籤 2：互動式月曆 -->
-    <section id="tab-calendar" class="tab-panel">
-      <div class="card">
-        <div class="cal-header">
-          <div>
-            <h2 class="card-title">互動式休假月曆</h2>
-            <p class="card-desc">點擊<strong>空白日期</strong>可快速新增；點擊<strong>有休假日期</strong>可直接編輯、刪除或補登其他時段。</p>
-          </div>
-          <div class="cal-nav">
-            <button class="btn btn-outline btn-sm" id="btnPrevMonth">◀ 上月</button>
-            <div class="cal-title" id="calendarMonthTitle">2026 年 12 月</div>
-            <button class="btn btn-outline btn-sm" id="btnNextMonth">下月 ▶</button>
-            <button class="btn btn-soft btn-sm" id="btnCalToday">本月</button>
-          </div>
-        </div>
-
-        <div class="cal-grid">
-          <div class="cal-weekday is-weekend-head">日</div>
-          <div class="cal-weekday">一</div>
-          <div class="cal-weekday">二</div>
-          <div class="cal-weekday">三</div>
-          <div class="cal-weekday">四</div>
-          <div class="cal-weekday">五</div>
-          <div class="cal-weekday is-weekend-head">六</div>
-        </div>
-        <div class="cal-grid" id="calendarGrid" style="margin-top:6px;"></div>
-
-        <div class="cal-legend">
-          <div class="cal-legend-items">
-            <span class="cal-legend-item">
-              <span class="legend-swatch" style="background:#EBF0F4; border-color:#D5E0E8;"></span>
-              週末例假（休）
-            </span>
-            <span class="cal-legend-item">
-              <span class="legend-swatch" style="background:#F7ECEC; border-color:#E8D2D2;"></span>
-              國定假日／補假
-            </span>
-            <span class="cal-legend-item">
-              <span class="legend-swatch" style="background:var(--primary);"></span>
-              已登記個人休假
-            </span>
-          </div>
-          <span style="color:var(--primary-hover); font-weight:600;">※ 週末與國定假日僅供月曆檢視，不計入個人扣假</span>
-        </div>
       </div>
     </section>
 
-    <!-- 頁籤 3：假別與額度設定 -->
-    <section id="tab-settings" class="tab-panel">
+    <!-- TAB 4: Settings (Categories & Holidays) -->
+    <section id="tab-settings" class="hidden">
       <div class="card">
         <div class="card-header">
-          <div>
-            <h2 class="card-title">假別與額度設定（<span id="settingsYearLabel">2026</span> 年度）</h2>
-            <p class="card-desc">每個假別皆可獨立設定「前年度餘假」與「今年度額度」，支援 0.5 天。</p>
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <button class="btn btn-sand btn-sm" id="btnAutoCarryOver">從去年度自動帶入餘假</button>
-            <button class="btn btn-primary btn-sm" id="btnAddLeaveType">＋ 新增假別</button>
+          <div class="card-title">🗂️ 假別與額度設定（<span id="settingsYearLabel">2026</span> 年）</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-sand btn-sm" id="autoCarryBtn">🔄 從去年度自動帶入餘假</button>
+            <button class="btn btn-primary btn-sm" id="addCatBtn">＋ 新增假別</button>
           </div>
         </div>
-
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>假別名稱</th>
+                <th>顏色</th>
                 <th>前年度餘假</th>
                 <th>今年度額度</th>
                 <th>總可用天數</th>
@@ -1333,40 +972,25 @@
                 <th style="text-align:right;">操作</th>
               </tr>
             </thead>
-            <tbody id="leaveTypesTableBody"></tbody>
+            <tbody id="categoriesTableBody"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- 國定假日與補假管理 -->
       <div class="card">
         <div class="card-header">
-          <div>
-            <h2 class="card-title">國定假日／補假管理（<span id="holidayYearLabel">2026</span> 年度）</h2>
-            <p class="card-desc">已內建 2025–2027 年台灣主要國定假日（離線即顯示）。您可於下方自由新增或刪除任意年份的自訂假日／補假。</p>
-          </div>
+          <div class="card-title">🎌 自訂國定假日／補假管理（<span id="holidayYearLabel">2026</span> 年）</div>
+          <button class="btn btn-secondary btn-sm" id="addHolidayBtn">＋ 新增自訂假日</button>
         </div>
-
-        <form id="addHolidayForm" class="form-grid" style="margin-bottom:14px;">
-          <div class="field col-4">
-            <label for="holDate">日期</label>
-            <input type="date" id="holDate" required />
-          </div>
-          <div class="field col-6">
-            <label for="holName">節日名稱</label>
-            <input type="text" id="holName" placeholder="例如：補假、颱風假、公司紀念日" required />
-          </div>
-          <div class="field col-2" style="grid-column: span 2;">
-            <button type="submit" class="btn btn-primary" style="width:100%; height:38px;">新增假日</button>
-          </div>
-        </form>
-
+        <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:10px;">
+          系統已內建 2025–2027 年台灣主要國定假日，您也可以在下方新增未來年份或自訂紀念日／補假。
+        </p>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>日期</th>
-                <th>節日名稱</th>
+                <th>假日名稱</th>
                 <th>來源</th>
                 <th style="text-align:right;">操作</th>
               </tr>
@@ -1378,1475 +1002,1206 @@
     </section>
   </div>
 
-  <!-- Modal：管理人員 -->
-  <div class="modal-backdrop" id="modalPeople">
+  <!-- MODAL: Manage Users -->
+  <div class="modal-backdrop" id="usersModal">
     <div class="modal">
       <div class="modal-header">
-        <h3 class="modal-title">管理人員清單</h3>
-        <button class="modal-close" data-close="modalPeople">&times;</button>
+        <div class="modal-title">👥 管理人員名單</div>
+        <button class="btn-icon" data-close="usersModal">✕</button>
       </div>
-      <div id="peopleListContainer"></div>
-      <div class="divider"></div>
-      <form id="addPersonForm" style="display:flex; gap:8px;">
-        <input type="text" id="newPersonName" placeholder="輸入新人員姓名..." required style="flex:1;" />
-        <button type="submit" class="btn btn-primary">新增</button>
-      </form>
+      <div style="display:flex;gap:8px;margin-bottom:14px;">
+        <input type="text" id="newUserNameInput" placeholder="輸入新人員姓名" style="flex:1;" />
+        <button class="btn btn-primary" id="addUserBtn">新增</button>
+      </div>
+      <div id="usersListContainer"></div>
       <div class="modal-footer">
-        <button class="btn btn-outline" data-close="modalPeople">關閉</button>
+        <button class="btn btn-secondary" data-close="usersModal">關閉</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal：新增／編輯假別 -->
-  <div class="modal-backdrop" id="modalLeaveType">
+  <!-- MODAL: Category Add/Edit -->
+  <div class="modal-backdrop" id="catModal">
     <div class="modal">
       <div class="modal-header">
-        <h3 class="modal-title" id="leaveTypeModalTitle">新增假別</h3>
-        <button class="modal-close" data-close="modalLeaveType">&times;</button>
+        <div class="modal-title" id="catModalTitle">新增假別</div>
+        <button class="btn-icon" data-close="catModal">✕</button>
       </div>
-      <form id="leaveTypeForm">
-        <input type="hidden" id="ltEditId" />
-        <div class="field" style="margin-bottom:12px;">
-          <label for="ltName">假別名稱</label>
-          <input type="text" id="ltName" placeholder="例如：慰勞假/特休、事假、病假、補休" required />
+      <form id="catForm">
+        <input type="hidden" id="catEditId" />
+        <div class="form-field" style="margin-bottom:10px;">
+          <label for="catNameInput">假別名稱</label>
+          <input type="text" id="catNameInput" required placeholder="例如：慰勞假、特休、補休、事假" />
         </div>
-        <div class="field" style="margin-bottom:12px;">
-          <label>代表色（莫蘭迪色票）</label>
-          <div class="swatch-list" id="ltColorSwatches"></div>
-          <input type="hidden" id="ltColor" />
-        </div>
-        <div class="form-grid" style="margin-bottom:8px;">
-          <div class="field col-6">
-            <label for="ltCarryOver">前年度餘假（天）</label>
-            <input type="number" id="ltCarryOver" step="0.5" min="0" value="0" required />
+        <div class="form-grid" style="margin-bottom:10px;">
+          <div class="form-field">
+            <label for="catCarryInput">前年度餘假（天）</label>
+            <input type="number" id="catCarryInput" step="0.5" min="0" value="0" required />
           </div>
-          <div class="field col-6">
-            <label for="ltQuota">今年度額度（天）</label>
-            <input type="number" id="ltQuota" step="0.5" min="0" value="7" required />
+          <div class="form-field">
+            <label for="catQuotaInput">今年度額度（天）</label>
+            <input type="number" id="catQuotaInput" step="0.5" min="0" value="0" required />
           </div>
         </div>
-        <label class="checkbox-row">
-          <input type="checkbox" id="ltIncludeInTotal" checked />
-          <span>計入總額度統計（取消勾選則僅統計已休天數，如病假）</span>
-        </label>
+        <div class="form-grid" style="margin-bottom:10px;">
+          <div class="form-field">
+            <label for="catColorInput">標籤顏色</label>
+            <input type="color" id="catColorInput" value="#6B8EAD" style="height:38px;padding:2px;width:100%;" />
+          </div>
+          <div class="form-field" style="justify-content:center;padding-top:16px;">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--text-main);">
+              <input type="checkbox" id="catCountInTotalInput" checked />
+              計入年度總額度
+            </label>
+          </div>
+        </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-outline" data-close="modalLeaveType">取消</button>
+          <button type="button" class="btn btn-secondary" data-close="catModal">取消</button>
           <button type="submit" class="btn btn-primary">儲存假別</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Modal：快速新增休假（從月曆點擊空白日期或補登使用） -->
-  <div class="modal-backdrop" id="modalQuickAdd">
+  <!-- MODAL: Day Detail & Quick Add/Edit from Calendar -->
+  <div class="modal-backdrop" id="dayModal">
     <div class="modal">
       <div class="modal-header">
-        <h3 class="modal-title" id="quickAddTitle">新增休假紀錄</h3>
-        <button class="modal-close" data-close="modalQuickAdd">&times;</button>
+        <div class="modal-title" id="dayModalTitle">2026-01-01 明細</div>
+        <button class="btn-icon" data-close="dayModal">✕</button>
       </div>
-      <form id="quickAddForm">
-        <div class="field" style="margin-bottom:12px;">
-          <label for="qaDate">休假日期</label>
-          <input type="date" id="qaDate" required />
-        </div>
-        <div class="field" style="margin-bottom:12px;">
-          <label for="qaType">假別</label>
-          <select id="qaType" required></select>
-        </div>
-        <div class="field" style="margin-bottom:12px;">
-          <label>休假時段</label>
-          <div class="pill-group">
-            <label class="pill-option">
-              <input type="radio" name="qaSession" value="full" checked />
-              <span>全天 (1.0)</span>
-            </label>
-            <label class="pill-option">
-              <input type="radio" name="qaSession" value="am" />
-              <span>上半天 (0.5)</span>
-            </label>
-            <label class="pill-option">
-              <input type="radio" name="qaSession" value="pm" />
-              <span>下半天 (0.5)</span>
-            </label>
+      <div id="dayModalHolidayBanner" class="hidden" style="background:var(--rose-light);color:#9F5D5D;padding:8px 12px;border-radius:8px;font-size:0.85rem;font-weight:700;margin-bottom:12px;"></div>
+      <div id="dayModalRecords"></div>
+      <div style="border-top:1px solid var(--border);margin-top:14px;padding-top:14px;">
+        <div style="font-size:0.9rem;font-weight:700;margin-bottom:10px;color:var(--primary);" id="dayFormHeading">＋ 新增當日休假</div>
+        <form id="dayRecordForm">
+          <input type="hidden" id="drEditId" />
+          <input type="hidden" id="drDate" />
+          <div class="form-grid" style="margin-bottom:10px;">
+            <div class="form-field">
+              <label for="drCategory">假別</label>
+              <select id="drCategory" required></select>
+            </div>
+            <div class="form-field">
+              <label for="drSlot">時段</label>
+              <select id="drSlot" required>
+                <option value="full">全天 (1.0 天)</option>
+                <option value="am">上半天 (0.5 天)</option>
+                <option value="pm">下半天 (0.5 天)</option>
+              </select>
+            </div>
           </div>
+          <div class="form-field" style="margin-bottom:10px;">
+            <label for="drNote">備註</label>
+            <input type="text" id="drNote" placeholder="選填備註..." />
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:8px;">
+            <button type="button" class="btn btn-secondary btn-sm hidden" id="drCancelEditBtn">取消編輯</button>
+            <button type="submit" class="btn btn-primary btn-sm" id="drSubmitBtn">新增紀錄</button>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close="dayModal">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Custom Holiday -->
+  <div class="modal-backdrop" id="holidayModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">新增自訂國定假日／補假</div>
+        <button class="btn-icon" data-close="holidayModal">✕</button>
+      </div>
+      <form id="holidayForm">
+        <div class="form-field" style="margin-bottom:10px;">
+          <label for="hlDateInput">日期</label>
+          <input type="date" id="hlDateInput" required />
         </div>
-        <div class="field">
-          <label for="qaNote">備註（選填）</label>
-          <input type="text" id="qaNote" placeholder="備註說明..." />
+        <div class="form-field" style="margin-bottom:10px;">
+          <label for="hlNameInput">假日名稱</label>
+          <input type="text" id="hlNameInput" required placeholder="例如：補假、單位紀念日" />
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-outline" data-close="modalQuickAdd">取消</button>
-          <button type="submit" class="btn btn-primary">登記休假</button>
+          <button type="button" class="btn btn-secondary" data-close="holidayModal">取消</button>
+          <button type="submit" class="btn btn-primary">儲存假日</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Modal：編輯休假紀錄 -->
-  <div class="modal-backdrop" id="modalEditRecord">
-    <div class="modal">
-      <div class="modal-header">
-        <h3 class="modal-title">編輯休假紀錄</h3>
-        <button class="modal-close" data-close="modalEditRecord">&times;</button>
-      </div>
-      <form id="editRecordForm">
-        <input type="hidden" id="editRecId" />
-        <div class="field" style="margin-bottom:12px;">
-          <label for="editRecDate">休假日期</label>
-          <input type="date" id="editRecDate" required />
-        </div>
-        <div class="field" style="margin-bottom:12px;">
-          <label for="editRecType">假別</label>
-          <select id="editRecType" required></select>
-        </div>
-        <div class="field" style="margin-bottom:12px;">
-          <label>休假時段</label>
-          <div class="pill-group">
-            <label class="pill-option">
-              <input type="radio" name="editRecSession" value="full" />
-              <span>全天 (1.0)</span>
-            </label>
-            <label class="pill-option">
-              <input type="radio" name="editRecSession" value="am" />
-              <span>上半天 (0.5)</span>
-            </label>
-            <label class="pill-option">
-              <input type="radio" name="editRecSession" value="pm" />
-              <span>下半天 (0.5)</span>
-            </label>
-          </div>
-        </div>
-        <div class="field">
-          <label for="editRecNote">備註</label>
-          <input type="text" id="editRecNote" placeholder="備註說明..." />
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-outline" data-close="modalEditRecord">取消</button>
-          <button type="submit" class="btn btn-primary">儲存變更</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal：月曆當日明細（可編輯、刪除、補登、＋Google 月曆） -->
-  <div class="modal-backdrop" id="modalDayDetail">
-    <div class="modal">
-      <div class="modal-header">
-        <h3 class="modal-title" id="dayDetailTitle">當日休假明細</h3>
-        <button class="modal-close" data-close="modalDayDetail">&times;</button>
-      </div>
-      <div id="dayDetailBody"></div>
-      <div class="modal-footer" style="justify-content: space-between;">
-        <button type="button" class="btn btn-soft btn-sm" id="btnDayDetailAddMore">＋ 補登同日其他時段</button>
-        <button type="button" class="btn btn-outline" data-close="modalDayDetail">關閉</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast 通知容器 -->
-  <div class="toast-container" id="toastContainer"></div>
+  <div class="toast" id="toast"></div>
 
   <script>
-    /* ==========================================================================
-       常數與資料狀態管理
-       ========================================================================== */
-    const STORAGE_KEY = 'morandi_leave_manager_v2';
-    const SESSION_MAP = {
-      full: { label: '全天', short: '全', days: 1.0 },
-      am:   { label: '上半天', short: '上', days: 0.5 },
-      pm:   { label: '下半天', short: '下', days: 0.5 }
-    };
-    const MORANDI_SWATCHES = [
-      '#6B8EAD', '#7BA096', '#C4A484', '#C28888',
-      '#8D8FA6', '#7F9FB2', '#9AA88D', '#B6958C'
-    ];
+    const STORAGE_KEY = "morandi_leave_manager_v3";
 
-    // 內建 2025、2026、2027 台灣主要國定假日（離線可用）
+    // Built-in Taiwan National Holidays (2025-2027)
     const BUILTIN_HOLIDAYS = {
       // 2025
-      '2025-01-01': '元旦',
-      '2025-01-27': '小年夜(補)',
-      '2025-01-28': '除夕',
-      '2025-01-29': '春節',
-      '2025-01-30': '春節',
-      '2025-01-31': '春節',
-      '2025-02-28': '228紀念日',
-      '2025-04-03': '兒童節(補)',
-      '2025-04-04': '清明節',
-      '2025-05-01': '勞動節',
-      '2025-05-30': '端午節(補)',
-      '2025-05-31': '端午節',
-      '2025-10-06': '中秋節',
-      '2025-10-10': '國慶日',
+      "2025-01-01": "元旦",
+      "2025-01-27": "小年夜調整放假",
+      "2025-01-28": "除夕",
+      "2025-01-29": "春節初一",
+      "2025-01-30": "春節初二",
+      "2025-01-31": "春節初三",
+      "2025-02-28": "和平紀念日",
+      "2025-04-03": "兒童節補假",
+      "2025-04-04": "清明節",
+      "2025-05-01": "勞動節",
+      "2025-05-30": "端午節補假",
+      "2025-05-31": "端午節",
+      "2025-10-06": "中秋節",
+      "2025-10-10": "國慶日",
       // 2026
-      '2026-01-01': '元旦',
-      '2026-02-15': '小年夜',
-      '2026-02-16': '除夕',
-      '2026-02-17': '春節',
-      '2026-02-18': '春節',
-      '2026-02-19': '春節',
-      '2026-02-20': '春節(補)',
-      '2026-02-27': '228紀念日(補)',
-      '2026-02-28': '228紀念日',
-      '2026-04-03': '兒童節(補)',
-      '2026-04-04': '兒童節',
-      '2026-04-05': '清明節',
-      '2026-04-06': '清明節(補)',
-      '2026-05-01': '勞動節',
-      '2026-06-19': '端午節',
-      '2026-09-25': '中秋節',
-      '2026-10-09': '國慶日(補)',
-      '2026-10-10': '國慶日',
+      "2026-01-01": "元旦",
+      "2026-02-15": "小年夜",
+      "2026-02-16": "除夕",
+      "2026-02-17": "春節初一",
+      "2026-02-18": "春節初二",
+      "2026-02-19": "春節初三",
+      "2026-02-20": "春節補假",
+      "2026-02-27": "和平紀念日補假",
+      "2026-02-28": "和平紀念日",
+      "2026-04-03": "兒童節補假",
+      "2026-04-04": "兒童節",
+      "2026-04-05": "清明節",
+      "2026-04-06": "清明節補假",
+      "2026-05-01": "勞動節",
+      "2026-06-19": "端午節",
+      "2026-09-25": "中秋節",
+      "2026-10-09": "國慶日補假",
+      "2026-10-10": "國慶日",
       // 2027
-      '2027-01-01': '元旦',
-      '2027-02-05': '除夕',
-      '2027-02-06': '春節',
-      '2027-02-07': '春節',
-      '2027-02-08': '春節',
-      '2027-02-09': '春節(補)',
-      '2027-02-10': '春節(補)',
-      '2027-02-28': '228紀念日',
-      '2027-03-01': '228紀念日(補)',
-      '2027-04-04': '兒童節',
-      '2027-04-05': '清明節',
-      '2027-04-06': '兒童節(補)',
-      '2027-05-01': '勞動節',
-      '2027-06-09': '端午節',
-      '2027-09-15': '中秋節',
-      '2027-10-10': '國慶日',
-      '2027-10-11': '國慶日(補)'
+      "2027-01-01": "元旦",
+      "2027-02-05": "除夕",
+      "2027-02-06": "春節初一",
+      "2027-02-07": "春節初二",
+      "2027-02-08": "春節初三",
+      "2027-02-09": "春節補假",
+      "2027-02-10": "春節補假",
+      "2027-02-28": "和平紀念日",
+      "2027-03-01": "和平紀念日補假",
+      "2027-04-04": "兒童節",
+      "2027-04-05": "清明節",
+      "2027-04-06": "兒童節補假",
+      "2027-05-01": "勞動節",
+      "2027-06-09": "端午節",
+      "2027-09-15": "中秋節",
+      "2027-10-10": "國慶日",
+      "2027-10-11": "國慶日補假"
     };
 
-    let state = null;
-    let calYear = 2026;
-    let calMonth = 11; // 0-based (11 = 12月)
-    let activeDayDetailDate = '';
+    const WEEKDAYS = ["日", "一", "二", "三", "四", "五", "六"];
+    const SLOT_LABELS = { full: "全天", am: "上半天", pm: "下半天" };
+    const SLOT_DAYS = { full: 1, am: 0.5, pm: 0.5 };
 
-    function uid(prefix = 'id') {
-      return prefix + '_' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+    function uid() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
     }
 
-    function fmt(n) {
-      const val = Math.round((Number(n) || 0) * 10) / 10;
-      return Number.isInteger(val) ? String(val) : val.toFixed(1);
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function createDefaultLeaveTypes(includeSampleCarry = true) {
+    function defaultCategories() {
       return [
-        { id: uid('lt'), name: '慰勞假/特休', color: '#6B8EAD', carryOver: includeSampleCarry ? 2 : 0, quota: 14, includeInTotal: true },
-        { id: uid('lt'), name: '補休', color: '#7BA096', carryOver: includeSampleCarry ? 0.5 : 0, quota: 3, includeInTotal: true },
-        { id: uid('lt'), name: '事假', color: '#C4A484', carryOver: 0, quota: 5, includeInTotal: true },
-        { id: uid('lt'), name: '病假', color: '#C28888', carryOver: 0, quota: 10, includeInTotal: false }
+        { id: "cat_annual", name: "慰勞假 / 特休", color: "#6B8EAD", carryOver: 0, quota: 14, countInTotal: true },
+        { id: "cat_comp", name: "補休", color: "#7BA096", carryOver: 0, quota: 3, countInTotal: true },
+        { id: "cat_personal", name: "事假", color: "#C4A484", carryOver: 0, quota: 5, countInTotal: false },
+        { id: "cat_sick", name: "病假", color: "#C28888", carryOver: 0, quota: 7, countInTotal: false }
       ];
     }
 
     function createInitialState() {
-      const userId = uid('u');
-      const types2026 = createDefaultLeaveTypes(true);
+      const u1 = "user_" + uid();
       return {
-        activeUserId: userId,
+        users: [{ id: u1, name: "我自己" }],
+        activeUserId: u1,
         activeYear: 2026,
-        users: [
-          {
-            id: userId,
-            name: '王小明',
-            years: {
-              2026: {
-                leaveTypes: types2026,
-                records: [
-                  { id: uid('r'), date: '2026-12-08', typeId: types2026[0].id, session: 'full', note: '返鄉探親' },
-                  { id: uid('r'), date: '2026-12-16', typeId: types2026[1].id, session: 'am', note: '上午處理私事' },
-                  { id: uid('r'), date: '2026-12-28', typeId: types2026[0].id, session: 'pm', note: '下午看牙醫' }
-                ]
-              }
+        calMonth: new Date().getFullYear() === 2026 ? new Date().getMonth() + 1 : 1,
+        // userData[userId][year] = { categories: [...], records: [...] }
+        userData: {
+          [u1]: {
+            "2026": {
+              categories: defaultCategories(),
+              records: []
             }
           }
-        ]
+        },
+        customHolidays: {} // { "YYYY-MM-DD": "假日名稱" }
       };
     }
 
-    // 向下相容舊版備份檔：缺少 carryOver 自動補為 0
-    function normalizeData(raw) {
-      if (!raw || !Array.isArray(raw.users) || raw.users.length === 0) {
-        throw new Error('資料格式不正確或缺少人員清單。');
-      }
-      raw.users.forEach(u => {
-        if (!u.id) u.id = uid('u');
-        if (!u.name) u.name = '未命名人員';
-        if (!u.years || typeof u.years !== 'object') u.years = {};
-        Object.keys(u.years).forEach(y => {
-          const yd = u.years[y];
-          if (!Array.isArray(yd.leaveTypes)) yd.leaveTypes = [];
-          yd.leaveTypes.forEach(lt => {
-            if (!lt.id) lt.id = uid('lt');
-            if (!lt.color) lt.color = '#6B8EAD';
-            if (typeof lt.carryOver !== 'number' || Number.isNaN(lt.carryOver)) lt.carryOver = 0;
-            if (typeof lt.quota !== 'number' || Number.isNaN(lt.quota)) lt.quota = 0;
-            if (typeof lt.includeInTotal !== 'boolean') lt.includeInTotal = true;
-          });
-          if (!Array.isArray(yd.records)) yd.records = [];
-        });
-      });
-      if (!raw.activeUserId || !raw.users.some(u => u.id === raw.activeUserId)) {
-        raw.activeUserId = raw.users[0].id;
-      }
-      if (!Number.isInteger(Number(raw.activeYear))) {
-        raw.activeYear = 2026;
-      } else {
-        raw.activeYear = Number(raw.activeYear);
-      }
-      if (!raw.customHolidays || typeof raw.customHolidays !== 'object') {
-        raw.customHolidays = {};
-      }
-      if (!Array.isArray(raw.hiddenBuiltinHolidays)) {
-        raw.hiddenBuiltinHolidays = [];
-      }
-      return raw;
-    }
-
-    function getHolidayName(dateStr) {
-      if (state && state.customHolidays && state.customHolidays[dateStr]) {
-        return state.customHolidays[dateStr];
-      }
-      if (state && Array.isArray(state.hiddenBuiltinHolidays) && state.hiddenBuiltinHolidays.includes(dateStr)) {
-        return '';
-      }
-      return BUILTIN_HOLIDAYS[dateStr] || '';
-    }
+    let state = loadState();
 
     function loadState() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('morandi_leave_manager_v1');
-        if (saved) return normalizeData(JSON.parse(saved));
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.users) && parsed.users.length > 0) {
+            parsed.customHolidays = parsed.customHolidays || {};
+            parsed.userData = parsed.userData || {};
+            return parsed;
+          }
+        }
       } catch (e) {
-        console.warn('讀取本機資料失敗，改用預設資料。', e);
+        console.warn("讀取 localStorage 失敗", e);
       }
       return createInitialState();
     }
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        showToast('儲存失敗，請確認瀏覽器儲存空間是否已滿。', 'error');
-      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    function getActiveUser() {
-      let user = state.users.find(u => u.id === state.activeUserId);
-      if (!user) {
-        user = state.users[0];
-        state.activeUserId = user.id;
+    function ensureUserYear(userId, year) {
+      const yStr = String(year);
+      if (!state.userData[userId]) state.userData[userId] = {};
+      if (!state.userData[userId][yStr]) {
+        // Clone category structure from nearest previous year if exists
+        const existingYears = Object.keys(state.userData[userId]).sort();
+        let cats = defaultCategories();
+        if (existingYears.length > 0) {
+          const refYear = existingYears[existingYears.length - 1];
+          cats = (state.userData[userId][refYear].categories || defaultCategories()).map(c => ({
+            ...c,
+            carryOver: 0
+          }));
+        }
+        state.userData[userId][yStr] = { categories: cats, records: [] };
       }
-      return user;
-    }
-
-    function ensureYearData(user, year) {
-      if (!user.years[year]) {
-        user.years[year] = {
-          leaveTypes: createDefaultLeaveTypes(false),
-          records: []
-        };
-      }
-      return user.years[year];
+      // Ensure carryOver field exists on every category (backward compatibility)
+      state.userData[userId][yStr].categories.forEach(c => {
+        if (typeof c.carryOver !== "number" || isNaN(c.carryOver)) c.carryOver = 0;
+        if (typeof c.quota !== "number" || isNaN(c.quota)) c.quota = 0;
+      });
+      return state.userData[userId][yStr];
     }
 
     function getCurrentYearData() {
-      return ensureYearData(getActiveUser(), state.activeYear);
+      return ensureUserYear(state.activeUserId, state.activeYear);
     }
 
-    function hasSessionConflict(records, date, session, excludeId = null) {
-      return records.some(r => {
-        if (excludeId && r.id === excludeId) return false;
-        if (r.date !== date) return false;
-        if (session === 'full' || r.session === 'full') return true;
-        return r.session === session;
-      });
+    function getActiveUser() {
+      return state.users.find(u => u.id === state.activeUserId) || state.users[0];
     }
 
-    function showToast(msg, type = 'success') {
-      const container = document.getElementById('toastContainer');
-      const el = document.createElement('div');
-      el.className = `toast ${type}`;
+    function getHolidayName(dateStr) {
+      if (state.customHolidays && state.customHolidays[dateStr]) return state.customHolidays[dateStr];
+      if (BUILTIN_HOLIDAYS[dateStr]) return BUILTIN_HOLIDAYS[dateStr];
+      return null;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
       el.textContent = msg;
-      container.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transition = 'opacity 0.25s';
-        setTimeout(() => el.remove(), 260);
-      }, 2800);
+      el.classList.add("show");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
-    function openModal(id) {
-      document.getElementById(id).classList.add('open');
+    function formatDate(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
+    function parseDateLocal(dateStr) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      return new Date(y, m - 1, d);
     }
 
-    /* ==========================================================================
-       Google 月曆網址產生器與 .ics 匯出
-       ========================================================================== */
-    function pad2(n) {
-      return String(n).padStart(2, '0');
+    function getWeekdayText(dateStr) {
+      return "週" + WEEKDAYS[parseDateLocal(dateStr).getDay()];
     }
 
-    function nextDateStr(dateStr) {
-      const [y, m, d] = dateStr.split('-').map(Number);
-      const dt = new Date(y, m - 1, d + 1);
-      return `${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}-${pad2(dt.getDate())}`;
-    }
-
-    function buildGoogleCalendarUrl(record, leaveType, userName) {
-      const s = SESSION_MAP[record.session] || SESSION_MAP.full;
-      const title = `[休假] ${leaveType.name}（${s.label}）- ${userName}`;
-      const details = [
-        `人員：${userName}`,
-        `假別：${leaveType.name}`,
-        `時段：${s.label}（${fmt(s.days)} 天）`,
-        record.note ? `備註：${record.note}` : ''
-      ].filter(Boolean).join('\n');
-
-      const ymd = record.date.replace(/-/g, '');
-      let datesParam = '';
-      if (record.session === 'am') {
-        datesParam = `${ymd}T080000/${ymd}T120000`;
-      } else if (record.session === 'pm') {
-        datesParam = `${ymd}T133000/${ymd}T173000`;
-      } else {
-        datesParam = `${ymd}/${nextDateStr(record.date).replace(/-/g, '')}`;
+    function expandDateRange(startStr, endStr, startSlot, endSlot, singleSlot) {
+      const s = parseDateLocal(startStr);
+      const e = parseDateLocal(endStr);
+      if (isNaN(s) || isNaN(e) || e < s) return [];
+      const result = [];
+      if (startStr === endStr) {
+        result.push({ date: startStr, slot: singleSlot });
+        return result;
       }
-
-      const params = new URLSearchParams({
-        action: 'TEMPLATE',
-        text: title,
-        dates: datesParam,
-        details
-      });
-      return `https://calendar.google.com/calendar/render?${params.toString()}`;
-    }
-
-    function escapeIcsText(str) {
-      return String(str || '')
-        .replace(/\\/g, '\\\\')
-        .replace(/;/g, '\\;')
-        .replace(/,/g, '\\,')
-        .replace(/\n/g, '\\n');
-    }
-
-    function exportIcs() {
-      const user = getActiveUser();
-      const yd = getCurrentYearData();
-      if (yd.records.length === 0) {
-        showToast(`${state.activeYear} 年度目前沒有休假紀錄可匯出。`, 'warning');
-        return;
+      const cur = new Date(s.getTime());
+      while (cur <= e) {
+        const dStr = formatDate(cur);
+        let slot = "full";
+        if (dStr === startStr) slot = startSlot;
+        else if (dStr === endStr) slot = endSlot;
+        result.push({ date: dStr, slot });
+        cur.setDate(cur.getDate() + 1);
       }
-      const typeMap = {};
-      yd.leaveTypes.forEach(lt => { typeMap[lt.id] = lt; });
-
-      const now = new Date();
-      const dtStamp = `${now.getUTCFullYear()}${pad2(now.getUTCMonth() + 1)}${pad2(now.getUTCDate())}T${pad2(now.getUTCHours())}${pad2(now.getUTCMinutes())}${pad2(now.getUTCSeconds())}Z`;
-
-      const lines = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//Morandi Leave Manager//ZH-TW',
-        'CALSCALE:GREGORIAN',
-        'METHOD:PUBLISH',
-        `X-WR-CALNAME:${escapeIcsText(`${user.name} ${state.activeYear} 休假紀錄`)}`
-      ];
-
-      yd.records.forEach(r => {
-        const lt = typeMap[r.typeId] || { name: '休假' };
-        const s = SESSION_MAP[r.session] || SESSION_MAP.full;
-        const ymd = r.date.replace(/-/g, '');
-        const summary = `[休假] ${lt.name}（${s.label}）- ${user.name}`;
-        const desc = `人員：${user.name}\\n假別：${lt.name}\\n時段：${s.label} (${fmt(s.days)}天)${r.note ? '\\n備註：' + r.note : ''}`;
-
-        lines.push('BEGIN:VEVENT');
-        lines.push(`UID:${r.id}@morandi-leave-manager`);
-        lines.push(`DTSTAMP:${dtStamp}`);
-        if (r.session === 'am') {
-          lines.push(`DTSTART:${ymd}T080000`);
-          lines.push(`DTEND:${ymd}T120000`);
-        } else if (r.session === 'pm') {
-          lines.push(`DTSTART:${ymd}T133000`);
-          lines.push(`DTEND:${ymd}T173000`);
-        } else {
-          lines.push(`DTSTART;VALUE=DATE:${ymd}`);
-          lines.push(`DTEND;VALUE=DATE:${nextDateStr(r.date).replace(/-/g, '')}`);
-        }
-        lines.push(`SUMMARY:${escapeIcsText(summary)}`);
-        lines.push(`DESCRIPTION:${desc}`);
-        lines.push('END:VEVENT');
-      });
-
-      lines.push('END:VCALENDAR');
-      const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${user.name}_${state.activeYear}_休假紀錄.ics`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      showToast('已下載 .ics 行事曆檔，可直接匯入 Google 月曆！');
+      return result;
     }
 
-    /* ==========================================================================
-       畫面渲染函式
-       ========================================================================== */
-    function renderHeaderControls() {
-      const pSel = document.getElementById('personSelect');
-      pSel.innerHTML = state.users.map(u =>
-        `<option value="${u.id}" ${u.id === state.activeUserId ? 'selected' : ''}>${escapeHtml(u.name)}</option>`
-      ).join('');
-      document.getElementById('yearInput').value = state.activeYear;
+    function hasSlotConflict(records, dateStr, newSlot, excludeId = null) {
+      const sameDay = records.filter(r => r.date === dateStr && r.id !== excludeId);
+      if (sameDay.length === 0) return false;
+      if (newSlot === "full") return true;
+      return sameDay.some(r => r.slot === "full" || r.slot === newSlot);
     }
 
-    function renderAll() {
-      renderHeaderControls();
-      const yd = getCurrentYearData();
-      document.getElementById('settingsYearLabel').textContent = state.activeYear;
-      document.getElementById('kpiRecordYearNote').textContent = `${state.activeYear} 年度休假紀錄`;
-
-      // 更新所有假別下拉選單
-      const typeOptions = yd.leaveTypes.map(lt =>
-        `<option value="${lt.id}">${escapeHtml(lt.name)}</option>`
-      ).join('');
-      const recTypeEl = document.getElementById('recType');
-      const prevRecType = recTypeEl.value;
-      recTypeEl.innerHTML = typeOptions || `<option value="">請先新增假別</option>`;
-      if (yd.leaveTypes.some(lt => lt.id === prevRecType)) recTypeEl.value = prevRecType;
-
-      const filterTypeEl = document.getElementById('filterType');
-      const prevFilter = filterTypeEl.value;
-      filterTypeEl.innerHTML = `<option value="">全部假別</option>` + typeOptions;
-      if (yd.leaveTypes.some(lt => lt.id === prevFilter)) filterTypeEl.value = prevFilter;
-
-      // 統計 KPI 與進度條
-      let totalCarry = 0, totalQuota = 0, totalUsedCounted = 0, totalUsedAll = 0;
+    function getCategoryStats(yearData) {
       const usedMap = {};
-      yd.leaveTypes.forEach(lt => { usedMap[lt.id] = 0; });
-      yd.records.forEach(r => {
-        const d = SESSION_MAP[r.session] ? SESSION_MAP[r.session].days : 0;
-        totalUsedAll += d;
-        if (usedMap[r.typeId] !== undefined) usedMap[r.typeId] += d;
+      yearData.records.forEach(r => {
+        usedMap[r.categoryId] = (usedMap[r.categoryId] || 0) + (SLOT_DAYS[r.slot] || 0);
       });
+      return yearData.categories.map(c => {
+        const carry = Number(c.carryOver) || 0;
+        const quota = Number(c.quota) || 0;
+        const totalAvail = carry + quota;
+        const used = usedMap[c.id] || 0;
+        const remaining = totalAvail - used;
+        return { ...c, carry, quota, totalAvail, used, remaining };
+      });
+    }
 
-      const progressGrid = document.getElementById('leaveProgressGrid');
-      if (yd.leaveTypes.length === 0) {
-        progressGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">尚未設定假別，請至「假別與額度設定」新增。</div>`;
-      } else {
-        progressGrid.innerHTML = yd.leaveTypes.map(lt => {
-          const carry = Number(lt.carryOver) || 0;
-          const quota = Number(lt.quota) || 0;
-          const avail = carry + quota;
-          const used = usedMap[lt.id] || 0;
-          const rem = avail - used;
-          if (lt.includeInTotal) {
-            totalCarry += carry;
-            totalQuota += quota;
-            totalUsedCounted += used;
-          }
-          const pct = avail > 0 ? Math.min(100, Math.round((used / avail) * 100)) : (used > 0 ? 100 : 0);
-          const isOver = rem < 0;
+    function roundHalf(n) {
+      return Math.round(n * 10) / 10;
+    }
 
-          return `
-            <div class="cat-card">
-              <div class="cat-card-top">
-                <div class="cat-name-wrap">
-                  <span class="color-dot" style="background:${lt.color};"></span>
-                  <span class="cat-name">${escapeHtml(lt.name)}</span>
-                  ${carry > 0 ? `<span class="badge badge-sand">前年餘 ${fmt(carry)}</span>` : ''}
-                  ${!lt.includeInTotal ? `<span class="badge badge-neutral">不計總額</span>` : ''}
-                </div>
-                <span class="badge ${isOver ? 'badge-rose' : 'badge-sage'}">剩餘 ${fmt(rem)}</span>
-              </div>
-              <div class="progress-track">
-                <div class="progress-fill" style="width:${pct}%; background:${isOver ? '#C28888' : lt.color};"></div>
-              </div>
-              <div class="cat-meta">
-                <span>今年 ${fmt(quota)} ＋ 前年 ${fmt(carry)} ＝ 可用 <strong>${fmt(avail)}</strong> 天</span>
-                <span>已休 <strong>${fmt(used)}</strong> 天</span>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-
-      const totalAvail = totalCarry + totalQuota;
-      const totalRem = totalAvail - totalUsedCounted;
-
-      document.getElementById('kpiTotalAvailable').innerHTML = `${fmt(totalAvail)}<span>天</span>`;
-      document.getElementById('kpiAvailableBreakdown').textContent = `含前年餘假 ${fmt(totalCarry)} 天 ＋ 今年 ${fmt(totalQuota)} 天`;
-      document.getElementById('kpiUsedDays').innerHTML = `${fmt(totalUsedCounted)}<span>天</span>`;
-      document.getElementById('kpiUsedNote').textContent = `含不計總額假別共 ${fmt(totalUsedAll)} 天`;
-      document.getElementById('kpiRemainingDays').innerHTML = `${fmt(totalRem)}<span>天</span>`;
-      document.getElementById('kpiRecordCount').innerHTML = `${yd.records.length}<span>筆</span>`;
-
-      const remCard = document.getElementById('kpiRemainingCard');
-      const remDot = document.getElementById('kpiRemainingDot');
-      const remHint = document.getElementById('kpiRemainingHint');
-      if (totalRem < 0) {
-        remCard.classList.add('is-over');
-        remDot.style.background = 'var(--rose)';
-        remHint.textContent = '提醒：已超出年度可用額度';
-      } else if (totalRem === 0) {
-        remCard.classList.remove('is-over');
-        remDot.style.background = 'var(--sand)';
-        remHint.textContent = '年度額度已全數休畢';
-      } else {
-        remCard.classList.remove('is-over');
-        remDot.style.background = 'var(--sage)';
-        remHint.textContent = '年度額度充足';
-      }
-
+    // =========================================
+    // RENDERING
+    // =========================================
+    function renderAll() {
+      renderHeader();
+      renderDashboard();
+      renderCalendar();
       renderRecordsTable();
-      renderLeaveTypesTable();
-      renderHolidaysTable();
-      renderCalendar();
+      renderSettings();
+      updateQuickAddPreview();
     }
 
-    function renderHolidaysTable() {
-      const year = state.activeYear;
-      const labelEl = document.getElementById('holidayYearLabel');
-      if (labelEl) labelEl.textContent = year;
-
-      const holDateInput = document.getElementById('holDate');
-      if (holDateInput && !holDateInput.value) {
-        holDateInput.value = `${year}-01-01`;
-      }
-
-      const prefix = `${year}-`;
-      const items = [];
-      const seen = new Set();
-
-      // 先加入自訂假日（可覆寫內建名稱）
-      Object.keys(state.customHolidays || {}).forEach(d => {
-        if (d.startsWith(prefix)) {
-          items.push({ date: d, name: state.customHolidays[d], source: 'custom' });
-          seen.add(d);
-        }
-      });
-
-      // 再加入未被隱藏的內建假日
-      Object.keys(BUILTIN_HOLIDAYS).forEach(d => {
-        if (d.startsWith(prefix) && !seen.has(d)) {
-          if (!(state.hiddenBuiltinHolidays || []).includes(d)) {
-            items.push({ date: d, name: BUILTIN_HOLIDAYS[d], source: 'builtin' });
-          }
-        }
-      });
-
-      items.sort((a, b) => a.date.localeCompare(b.date));
-      const tbody = document.getElementById('holidaysTableBody');
-      if (!tbody) return;
-      if (items.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="4" class="empty-state">${year} 年度尚無國定假日資料，可於上方自行新增。</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = items.map(it => `
-        <tr>
-          <td style="font-weight:600; white-space:nowrap;">${escapeHtml(it.date)}</td>
-          <td style="font-weight:700; color:var(--rose);">${escapeHtml(it.name)}</td>
-          <td>${it.source === 'custom' ? '<span class="badge badge-primary">自訂</span>' : '<span class="badge badge-neutral">內建</span>'}</td>
-          <td class="actions-cell">
-            <button class="btn btn-rose btn-xs" onclick="deleteHoliday('${it.date}', '${it.source}')">刪除</button>
-          </td>
-        </tr>
-      `).join('');
+    function renderHeader() {
+      const userSelect = document.getElementById("userSelect");
+      userSelect.innerHTML = state.users
+        .map(u => `<option value="${u.id}" ${u.id === state.activeUserId ? "selected" : ""}>${escapeHtml(u.name)}</option>`)
+        .join("");
+      document.getElementById("yearInput").value = state.activeYear;
+      document.getElementById("settingsYearLabel").textContent = state.activeYear;
+      document.getElementById("holidayYearLabel").textContent = state.activeYear;
     }
 
-    window.deleteHoliday = function(dateStr, source) {
-      if (source === 'custom') {
-        delete state.customHolidays[dateStr];
-      } else {
-        if (!state.hiddenBuiltinHolidays) state.hiddenBuiltinHolidays = [];
-        if (!state.hiddenBuiltinHolidays.includes(dateStr)) {
-          state.hiddenBuiltinHolidays.push(dateStr);
-        }
-      }
-      saveState();
-      renderHolidaysTable();
-      renderCalendar();
-      showToast(`已移除 ${dateStr} 的假日標記`);
-    };
+    function renderDashboard() {
+      const yData = getCurrentYearData();
+      const stats = getCategoryStats(yData);
+      const totalCats = stats.filter(s => s.countInTotal);
+      const totalCarry = roundHalf(totalCats.reduce((a, b) => a + b.carry, 0));
+      const totalQuota = roundHalf(totalCats.reduce((a, b) => a + b.quota, 0));
+      const totalAvail = roundHalf(totalCarry + totalQuota);
+      const totalUsed = roundHalf(totalCats.reduce((a, b) => a + b.used, 0));
+      const totalRem = roundHalf(totalAvail - totalUsed);
 
-    function renderRecordsTable() {
-      const user = getActiveUser();
-      const yd = getCurrentYearData();
-      const filterType = document.getElementById('filterType').value;
-      const keyword = document.getElementById('filterKeyword').value.trim().toLowerCase();
+      document.getElementById("summaryCards").innerHTML = `
+        <div class="stat-card">
+          <div class="stat-label">總可用天數（計入總額度）</div>
+          <div class="stat-value">${totalAvail} <span style="font-size:0.95rem;font-weight:600;color:var(--text-muted);">天</span></div>
+          <div class="stat-sub">今年額度 ${totalQuota} 天 ＋ 前年餘假 ${totalCarry} 天</div>
+        </div>
+        <div class="stat-card sand">
+          <div class="stat-label">已休天數（${state.activeYear} 年）</div>
+          <div class="stat-value">${totalUsed} <span style="font-size:0.95rem;font-weight:600;color:var(--text-muted);">天</span></div>
+          <div class="stat-sub">共 ${yData.records.length} 筆休假紀錄</div>
+        </div>
+        <div class="stat-card ${totalRem < 0 ? "rose" : "sage"}">
+          <div class="stat-label">剩餘可用天數</div>
+          <div class="stat-value" style="color:${totalRem < 0 ? "#9F5D5D" : "#496D63"};">${totalRem} <span style="font-size:0.95rem;font-weight:600;">天</span></div>
+          <div class="stat-sub">${totalRem < 0 ? "⚠️ 已超過可用額度" : "狀態良好，可安心排休"}</div>
+        </div>
+      `;
 
-      const typeMap = {};
-      yd.leaveTypes.forEach(lt => { typeMap[lt.id] = lt; });
+      // Populate Quick Add Category Dropdown
+      const qaCat = document.getElementById("qaCategory");
+      const prevVal = qaCat.value;
+      qaCat.innerHTML = yData.categories
+        .map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`)
+        .join("");
+      if (prevVal && yData.categories.some(c => c.id === prevVal)) qaCat.value = prevVal;
 
-      const rows = yd.records
-        .filter(r => !filterType || r.typeId === filterType)
-        .filter(r => !keyword || (r.note || '').toLowerCase().includes(keyword) || r.date.includes(keyword))
-        .sort((a, b) => b.date.localeCompare(a.date));
-
-      const tbody = document.getElementById('recordsTableBody');
-      if (rows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="empty-state">目前沒有符合條件的休假紀錄。</td></tr>`;
+      // Category progress cards
+      const grid = document.getElementById("categoryProgressGrid");
+      if (stats.length === 0) {
+        grid.innerHTML = `<div style="color:var(--text-muted);font-size:0.9rem;">尚未設定假別，請至「假別與假日設定」新增。</div>`;
         return;
       }
-
-      tbody.innerHTML = rows.map(r => {
-        const lt = typeMap[r.typeId] || { name: '已刪除假別', color: '#94A3B8' };
-        const s = SESSION_MAP[r.session] || SESSION_MAP.full;
-        const gcalUrl = buildGoogleCalendarUrl(r, lt, user.name);
+      grid.innerHTML = stats.map(s => {
+        const pct = s.totalAvail > 0 ? Math.min(100, Math.round((s.used / s.totalAvail) * 100)) : (s.used > 0 ? 100 : 0);
+        const over = s.remaining < 0;
         return `
-          <tr>
-            <td style="font-weight:600; white-space:nowrap;">${escapeHtml(r.date)}</td>
-            <td>
-              <span style="display:inline-flex; align-items:center; gap:6px;">
-                <span class="color-dot" style="background:${lt.color};"></span>
-                ${escapeHtml(lt.name)}
-              </span>
-            </td>
-            <td><span class="badge badge-primary">${s.label}</span></td>
-            <td style="font-weight:600;">${fmt(s.days)} 天</td>
-            <td style="color:var(--text-sub);">${escapeHtml(r.note || '—')}</td>
-            <td class="actions-cell">
-              <a class="btn btn-sage btn-xs" href="${gcalUrl}" target="_blank" rel="noopener noreferrer">＋Google 月曆</a>
-              <button class="btn btn-outline btn-xs" onclick="openEditRecord('${r.id}')">編輯</button>
-              <button class="btn btn-rose btn-xs" onclick="deleteRecord('${r.id}')">刪除</button>
-            </td>
-          </tr>
+          <div class="cat-progress-item">
+            <div class="cat-progress-top">
+              <div class="cat-badge">
+                <span class="color-dot" style="background:${s.color};"></span>
+                ${escapeHtml(s.name)}
+                ${s.countInTotal ? "" : `<span class="pill" style="font-size:0.68rem;">不計入總額</span>`}
+              </div>
+              <span class="pill ${over ? "warn" : "sage"}">${over ? "超休 " + Math.abs(s.remaining) : "剩 " + s.remaining} 天</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${pct}%;background:${over ? "#C28888" : s.color};"></div>
+            </div>
+            <div class="cat-progress-meta">
+              <span>已休 <strong>${s.used}</strong> / 可用 <strong>${s.totalAvail}</strong> 天</span>
+              <span>${s.carry > 0 ? `含前年餘假 ${s.carry} 天` : `今年額度 ${s.quota} 天`}</span>
+            </div>
+          </div>
         `;
-      }).join('');
+      }).join("");
     }
 
-    function renderLeaveTypesTable() {
-      const yd = getCurrentYearData();
-      const tbody = document.getElementById('leaveTypesTableBody');
-      if (yd.leaveTypes.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="empty-state">尚無假別，請點擊上方「＋ 新增假別」。</td></tr>`;
+    function updateQuickAddPreview() {
+      const startStr = document.getElementById("qaStartDate").value;
+      const endStr = document.getElementById("qaEndDate").value;
+      const isMulti = startStr && endStr && endStr > startStr;
+
+      document.getElementById("qaSingleSlotWrap").classList.toggle("hidden", isMulti);
+      document.getElementById("qaStartSlotWrap").classList.toggle("hidden", !isMulti);
+      document.getElementById("qaEndSlotWrap").classList.toggle("hidden", !isMulti);
+
+      const previewText = document.getElementById("qaPreviewText");
+      const warnEl = document.getElementById("qaConflictWarn");
+      warnEl.textContent = "";
+
+      if (!startStr || !endStr) {
+        previewText.textContent = "請選擇開始與結束日期";
         return;
       }
-      tbody.innerHTML = yd.leaveTypes.map(lt => {
-        const carry = Number(lt.carryOver) || 0;
-        const quota = Number(lt.quota) || 0;
-        return `
-          <tr>
-            <td>
-              <span style="display:inline-flex; align-items:center; gap:8px; font-weight:700;">
-                <span class="color-dot" style="background:${lt.color};"></span>
-                ${escapeHtml(lt.name)}
-              </span>
-            </td>
-            <td><span class="badge badge-sand">${fmt(carry)} 天</span></td>
-            <td>${fmt(quota)} 天</td>
-            <td style="font-weight:700; color:var(--primary-hover);">${fmt(carry + quota)} 天</td>
-            <td>${lt.includeInTotal ? '<span class="badge badge-sage">計入總額</span>' : '<span class="badge badge-neutral">僅統計已休</span>'}</td>
-            <td class="actions-cell">
-              <button class="btn btn-outline btn-xs" onclick="openLeaveTypeModal('${lt.id}')">編輯</button>
-              <button class="btn btn-rose btn-xs" onclick="deleteLeaveType('${lt.id}')">刪除</button>
-            </td>
-          </tr>
-        `;
-      }).join('');
+      if (endStr < startStr) {
+        previewText.textContent = "結束日期不能早於開始日期";
+        warnEl.textContent = "日期區間無效";
+        return;
+      }
+
+      const items = expandDateRange(
+        startStr,
+        endStr,
+        document.getElementById("qaStartSlot").value,
+        document.getElementById("qaEndSlot").value,
+        document.getElementById("qaSingleSlot").value
+      );
+      const totalDays = roundHalf(items.reduce((acc, it) => acc + SLOT_DAYS[it.slot], 0));
+      previewText.textContent = `預計登記：${items.length} 天日期，合計 ${totalDays} 天`;
+
+      // Check conflicts against active user's records in respective years
+      let conflicts = 0;
+      items.forEach(it => {
+        const y = it.date.slice(0, 4);
+        const yd = ensureUserYear(state.activeUserId, y);
+        if (hasSlotConflict(yd.records, it.date, it.slot)) conflicts++;
+      });
+      if (conflicts > 0) {
+        warnEl.textContent = `⚠️ 有 ${conflicts} 天與既有紀錄時段衝突（送出時將提示跳過）`;
+      }
     }
 
     function renderCalendar() {
-      const user = getActiveUser();
-      const yd = ensureYearData(user, calYear);
-      const typeMap = {};
-      yd.leaveTypes.forEach(lt => { typeMap[lt.id] = lt; });
+      const year = state.activeYear;
+      const month = state.calMonth;
+      document.getElementById("calMonthTitle").textContent = `${year} 年 ${month} 月`;
 
-      document.getElementById('calendarMonthTitle').textContent = `${calYear} 年 ${calMonth + 1} 月`;
-      const firstDay = new Date(calYear, calMonth, 1).getDay();
-      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      document.getElementById("calWeekdays").innerHTML = WEEKDAYS.map((w, i) =>
+        `<div class="cal-weekday ${i === 0 || i === 6 ? "weekend" : ""}">${w}</div>`
+      ).join("");
 
-      const now = new Date();
-      const todayStr = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
+      const yData = getCurrentYearData();
+      const catMap = Object.fromEntries(yData.categories.map(c => [c.id, c]));
+      const firstDay = new Date(year, month - 1, 1);
+      const startDow = firstDay.getDay();
+      const daysInMonth = new Date(year, month, 0).getDate();
+      const todayStr = formatDate(new Date());
 
-      const byDate = {};
-      yd.records.forEach(r => {
-        if (!byDate[r.date]) byDate[r.date] = [];
-        byDate[r.date].push(r);
-      });
-
-      let html = '';
-      for (let i = 0; i < firstDay; i++) {
-        html += `<div class="cal-cell is-empty"></div>`;
+      let html = "";
+      for (let i = 0; i < startDow; i++) {
+        html += `<div class="cal-cell empty"></div>`;
       }
+
       for (let d = 1; d <= daysInMonth; d++) {
-        const dateStr = `${calYear}-${pad2(calMonth + 1)}-${pad2(d)}`;
-        const dayOfWeek = new Date(calYear, calMonth, d).getDay();
-        const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
+        const dateStr = `${year}-${String(month).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+        const dow = new Date(year, month - 1, d).getDay();
+        const isWeekend = dow === 0 || dow === 6;
         const holidayName = getHolidayName(dateStr);
-        const list = byDate[dateStr] || [];
-        const isToday = dateStr === todayStr;
+        const dayRecs = yData.records.filter(r => r.date === dateStr);
+        const classes = ["cal-cell"];
+        if (isWeekend) classes.push("weekend");
+        if (holidayName) classes.push("holiday");
+        if (dateStr === todayStr) classes.push("today");
 
-        const cellClasses = ['cal-cell'];
-        if (holidayName) cellClasses.push('is-holiday');
-        else if (isWeekend) cellClasses.push('is-weekend');
-        if (isToday) cellClasses.push('is-today');
-
-        const holidayTag = holidayName
-          ? `<div class="cal-holiday-label" title="${escapeHtml(holidayName)}（不扣假）">${escapeHtml(holidayName)}</div>`
-          : '';
-
-        const pills = list.map(r => {
-          const lt = typeMap[r.typeId] || { name: '假', color: '#94A3B8' };
-          const s = SESSION_MAP[r.session] || SESSION_MAP.full;
-          const shortName = lt.name.slice(0, 3);
-          return `<div class="cal-pill" style="background:${lt.color};" title="${escapeHtml(lt.name)} (${s.label})">${escapeHtml(shortName)}·${s.short}</div>`;
-        }).join('');
+        const eventsHtml = dayRecs.map(r => {
+          const cat = catMap[r.categoryId] || { name: "未分類", color: "#6B8EAD" };
+          const slotShort = r.slot === "full" ? "" : (r.slot === "am" ? " [上]" : " [下]");
+          return `<div class="cal-event" style="background:${cat.color};" title="${escapeHtml(cat.name)} ${SLOT_LABELS[r.slot]} ${escapeHtml(r.note || "")}">${escapeHtml(cat.name)}${slotShort}</div>`;
+        }).join("");
 
         html += `
-          <div class="${cellClasses.join(' ')}" onclick="handleCalendarDayClick('${dateStr}')">
-            <div class="cal-day-row">
+          <div class="${classes.join(" ")}" data-date="${dateStr}">
+            <div class="cal-date-row">
               <span class="cal-day-num">${d}</span>
-              <span style="display:inline-flex; align-items:center; gap:3px;">
-                ${isWeekend && !holidayName ? '<span class="cal-tag-weekend">休</span>' : ''}
-                <span class="cal-add-hint">${list.length ? '✎' : '＋'}</span>
-              </span>
+              ${isWeekend && !holidayName ? `<span class="cal-rest-tag">休</span>` : ""}
             </div>
-            ${holidayTag}
-            ${pills}
+            ${holidayName ? `<div class="cal-holiday-name" title="${escapeHtml(holidayName)}">${escapeHtml(holidayName)}</div>` : ""}
+            ${eventsHtml}
           </div>
         `;
       }
-      document.getElementById('calendarGrid').innerHTML = html;
+
+      const grid = document.getElementById("calDaysGrid");
+      grid.innerHTML = html;
+      grid.querySelectorAll(".cal-cell[data-date]").forEach(cell => {
+        cell.addEventListener("click", () => openDayModal(cell.dataset.date));
+      });
     }
 
-    /* ==========================================================================
-       互動式月曆點擊處理（空白新增／有假明細編輯）
-       ========================================================================== */
-    window.handleCalendarDayClick = function(dateStr) {
-      const targetYear = Number(dateStr.slice(0, 4));
-      if (targetYear !== state.activeYear) {
-        state.activeYear = targetYear;
-        saveState();
-        renderAll();
+    function renderRecordsTable() {
+      const yData = getCurrentYearData();
+      const catMap = Object.fromEntries(yData.categories.map(c => [c.id, c]));
+      const filterCat = document.getElementById("filterCatSelect");
+      const prevCat = filterCat.value;
+      filterCat.innerHTML = `<option value="">全部假別</option>` +
+        yData.categories.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join("");
+      filterCat.value = prevCat;
+
+      const slotFilter = document.getElementById("filterSlotSelect").value;
+      const q = document.getElementById("filterSearchInput").value.trim().toLowerCase();
+
+      let list = [...yData.records].sort((a, b) => a.date.localeCompare(b.date) || a.slot.localeCompare(b.slot));
+      if (filterCat.value) list = list.filter(r => r.categoryId === filterCat.value);
+      if (slotFilter) list = list.filter(r => r.slot === slotFilter);
+      if (q) {
+        list = list.filter(r => {
+          const catName = (catMap[r.categoryId]?.name || "").toLowerCase();
+          return r.date.includes(q) || (r.note || "").toLowerCase().includes(q) || catName.includes(q);
+        });
       }
-      const yd = getCurrentYearData();
-      const list = yd.records.filter(r => r.date === dateStr);
+
+      const tbody = document.getElementById("recordsTableBody");
       if (list.length === 0) {
-        openQuickAddModal(dateStr);
-      } else {
-        openDayDetailModal(dateStr);
-      }
-    };
-
-    function openQuickAddModal(dateStr, suggestedSession = 'full') {
-      const yd = getCurrentYearData();
-      if (yd.leaveTypes.length === 0) {
-        showToast('請先至「假別與額度設定」新增假別！', 'warning');
-        return;
-      }
-      const hol = getHolidayName(dateStr);
-      const holHint = hol ? ` · ${hol}（國定假日不扣假）` : '';
-      document.getElementById('quickAddTitle').textContent = `新增休假（${dateStr}${holHint}）`;
-      document.getElementById('qaDate').value = dateStr;
-      document.getElementById('qaType').innerHTML = yd.leaveTypes.map(lt =>
-        `<option value="${lt.id}">${escapeHtml(lt.name)}</option>`
-      ).join('');
-      const radio = document.querySelector(`input[name="qaSession"][value="${suggestedSession}"]`);
-      if (radio) radio.checked = true;
-      document.getElementById('qaNote').value = '';
-      openModal('modalQuickAdd');
-    }
-
-    function openDayDetailModal(dateStr) {
-      activeDayDetailDate = dateStr;
-      const user = getActiveUser();
-      const yd = getCurrentYearData();
-      const typeMap = {};
-      yd.leaveTypes.forEach(lt => { typeMap[lt.id] = lt; });
-      const list = yd.records.filter(r => r.date === dateStr);
-      const hol = getHolidayName(dateStr);
-      const holHint = hol ? ` · ${hol}` : '';
-
-      document.getElementById('dayDetailTitle').textContent = `${dateStr}${holHint} 休假明細`;
-      const addMoreBtn = document.getElementById('btnDayDetailAddMore');
-      const hasFull = list.some(r => r.session === 'full');
-      const hasAm = list.some(r => r.session === 'am');
-      const hasPm = list.some(r => r.session === 'pm');
-      addMoreBtn.style.display = (hasFull || (hasAm && hasPm)) ? 'none' : 'inline-flex';
-
-      if (list.length === 0) {
-        closeModal('modalDayDetail');
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:24px;">目前沒有符合條件的休假紀錄</td></tr>`;
         return;
       }
 
-      document.getElementById('dayDetailBody').innerHTML = list.map(r => {
-        const lt = typeMap[r.typeId] || { name: '已刪除假別', color: '#94A3B8' };
-        const s = SESSION_MAP[r.session] || SESSION_MAP.full;
-        const gcalUrl = buildGoogleCalendarUrl(r, lt, user.name);
+      tbody.innerHTML = list.map(r => {
+        const cat = catMap[r.categoryId] || { name: "已刪除假別", color: "#94A3B8" };
+        const gcalUrl = buildGoogleCalendarUrl(r, cat.name);
         return `
-          <div class="list-item" style="flex-direction:column; align-items:stretch;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-              <div style="font-weight:700; display:flex; align-items:center; gap:7px;">
-                <span class="color-dot" style="background:${lt.color};"></span>
-                ${escapeHtml(lt.name)}
-                <span class="badge badge-primary">${s.label} (${fmt(s.days)}天)</span>
+          <tr>
+            <td style="font-weight:600;white-space:nowrap;">${r.date}</td>
+            <td>${getWeekdayText(r.date)}</td>
+            <td><span class="cat-badge"><span class="color-dot" style="background:${cat.color};"></span>${escapeHtml(cat.name)}</span></td>
+            <td><span class="pill">${SLOT_LABELS[r.slot]}</span></td>
+            <td>${SLOT_DAYS[r.slot]}</td>
+            <td>${escapeHtml(r.note || "—")}</td>
+            <td style="text-align:right;white-space:nowrap;">
+              <a class="btn btn-sage btn-sm" href="${gcalUrl}" target="_blank" rel="noopener" style="text-decoration:none;">＋Google日曆</a>
+              <button class="btn btn-secondary btn-sm" onclick="openDayModal('${r.date}')">編輯</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteRecord('${r.id}')">刪除</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderSettings() {
+      const yData = getCurrentYearData();
+      const tbody = document.getElementById("categoriesTableBody");
+      tbody.innerHTML = yData.categories.map(c => {
+        const avail = roundHalf((Number(c.carryOver) || 0) + (Number(c.quota) || 0));
+        return `
+          <tr>
+            <td style="font-weight:700;">${escapeHtml(c.name)}</td>
+            <td><span class="color-dot" style="background:${c.color};width:16px;height:16px;"></span></td>
+            <td><span class="pill carry">${c.carryOver || 0} 天</span></td>
+            <td>${c.quota || 0} 天</td>
+            <td style="font-weight:700;">${avail} 天</td>
+            <td>${c.countInTotal ? `<span class="pill sage">是</span>` : `<span class="pill">否</span>`}</td>
+            <td style="text-align:right;white-space:nowrap;">
+              <button class="btn btn-secondary btn-sm" onclick="openCatModal('${c.id}')">編輯</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteCategory('${c.id}')">刪除</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      // Holidays table for active year
+      const yPrefix = String(state.activeYear) + "-";
+      const holidayRows = [];
+      Object.keys(BUILTIN_HOLIDAYS).filter(d => d.startsWith(yPrefix)).forEach(d => {
+        if (!state.customHolidays[d]) {
+          holidayRows.push({ date: d, name: BUILTIN_HOLIDAYS[d], custom: false });
+        }
+      });
+      Object.keys(state.customHolidays || {}).filter(d => d.startsWith(yPrefix)).forEach(d => {
+        holidayRows.push({ date: d, name: state.customHolidays[d], custom: true });
+      });
+      holidayRows.sort((a, b) => a.date.localeCompare(b.date));
+
+      const hBody = document.getElementById("holidaysTableBody");
+      if (holidayRows.length === 0) {
+        hBody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:18px;">此年度尚無內建或自訂國定假日，可點擊右上方「新增自訂假日」。</td></tr>`;
+      } else {
+        hBody.innerHTML = holidayRows.map(h => `
+          <tr>
+            <td style="font-weight:600;">${h.date} (${getWeekdayText(h.date)})</td>
+            <td>${escapeHtml(h.name)}</td>
+            <td>${h.custom ? `<span class="pill carry">自訂</span>` : `<span class="pill">內建</span>`}</td>
+            <td style="text-align:right;">
+              ${h.custom ? `<button class="btn btn-danger btn-sm" onclick="deleteCustomHoliday('${h.date}')">刪除</button>` : `<span style="font-size:0.78rem;color:var(--text-light);">系統內建</span>`}
+            </td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
+    }
+
+    // =========================================
+    // GOOGLE CALENDAR & ICS EXPORT
+    // =========================================
+    function buildGoogleCalendarUrl(record, catName) {
+      const ymd = record.date.replace(/-/g, "");
+      const slotText = SLOT_LABELS[record.slot] || "全天";
+      const title = `休假：${catName} (${slotText})`;
+      const details = record.note ? `備註：${record.note}` : "由假勤與休假管理系統建立";
+
+      let datesParam = "";
+      if (record.slot === "full") {
+        const nextDay = parseDateLocal(record.date);
+        nextDay.setDate(nextDay.getDate() + 1);
+        datesParam = `${ymd}/${formatDate(nextDay).replace(/-/g, "")}`;
+      } else if (record.slot === "am") {
+        datesParam = `${ymd}T080000/${ymd}T120000`;
+      } else {
+        datesParam = `${ymd}T130000/${ymd}T170000`;
+      }
+      return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${datesParam}&details=${encodeURIComponent(details)}`;
+    }
+
+    function exportIcs() {
+      const yData = getCurrentYearData();
+      const user = getActiveUser();
+      const catMap = Object.fromEntries(yData.categories.map(c => [c.id, c]));
+      if (yData.records.length === 0) {
+        showToast("此年度尚無休假紀錄可匯出");
+        return;
+      }
+      const lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Morandi Leave Manager//TW",
+        "CALSCALE:GREGORIAN",
+        `X-WR-CALNAME:${user.name} ${state.activeYear} 休假`
+      ];
+      yData.records.forEach(r => {
+        const catName = catMap[r.categoryId]?.name || "休假";
+        const ymd = r.date.replace(/-/g, "");
+        lines.push("BEGIN:VEVENT");
+        lines.push(`UID:${r.id}@morandi-leave`);
+        if (r.slot === "full") {
+          const next = parseDateLocal(r.date);
+          next.setDate(next.getDate() + 1);
+          lines.push(`DTSTART;VALUE=DATE:${ymd}`);
+          lines.push(`DTEND;VALUE=DATE:${formatDate(next).replace(/-/g, "")}`);
+        } else if (r.slot === "am") {
+          lines.push(`DTSTART:${ymd}T080000`);
+          lines.push(`DTEND:${ymd}T120000`);
+        } else {
+          lines.push(`DTSTART:${ymd}T130000`);
+          lines.push(`DTEND:${ymd}T170000`);
+        }
+        lines.push(`SUMMARY:休假：${catName} (${SLOT_LABELS[r.slot]})`);
+        if (r.note) lines.push(`DESCRIPTION:${r.note.replace(/\n/g, " ")}`);
+        lines.push("END:VEVENT");
+      });
+      lines.push("END:VCALENDAR");
+
+      const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `休假行事曆_${user.name}_${state.activeYear}.ics`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast("已匯出 .ics 行事曆檔，可匯入 Google 月曆");
+    }
+
+    // =========================================
+    // MODALS & CRUD
+    // =========================================
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    document.querySelectorAll("[data-close]").forEach(btn => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.close));
+    });
+    document.querySelectorAll(".modal-backdrop").forEach(bd => {
+      bd.addEventListener("click", e => {
+        if (e.target === bd) bd.classList.remove("open");
+      });
+    });
+
+    // Day Modal
+    window.openDayModal = function (dateStr) {
+      const y = Number(dateStr.slice(0, 4));
+      const yData = ensureUserYear(state.activeUserId, y);
+      const catMap = Object.fromEntries(yData.categories.map(c => [c.id, c]));
+
+      document.getElementById("dayModalTitle").textContent = `${dateStr} (${getWeekdayText(dateStr)})`;
+      document.getElementById("drDate").value = dateStr;
+      resetDayRecordForm(yData);
+
+      const hName = getHolidayName(dateStr);
+      const hBanner = document.getElementById("dayModalHolidayBanner");
+      if (hName) {
+        hBanner.textContent = `🎌 國定假日：${hName}`;
+        hBanner.classList.remove("hidden");
+      } else {
+        hBanner.classList.add("hidden");
+      }
+
+      const recs = yData.records.filter(r => r.date === dateStr);
+      const container = document.getElementById("dayModalRecords");
+      if (recs.length === 0) {
+        container.innerHTML = `<div style="color:var(--text-muted);font-size:0.86rem;">這天尚未登記休假。</div>`;
+      } else {
+        container.innerHTML = recs.map(r => {
+          const cat = catMap[r.categoryId] || { name: "未分類", color: "#6B8EAD" };
+          const gcalUrl = buildGoogleCalendarUrl(r, cat.name);
+          return `
+            <div class="day-rec-item">
+              <div>
+                <div class="cat-badge"><span class="color-dot" style="background:${cat.color};"></span>${escapeHtml(cat.name)} <span class="pill">${SLOT_LABELS[r.slot]}</span></div>
+                ${r.note ? `<div style="font-size:0.8rem;color:var(--text-muted);margin-top:2px;">備註：${escapeHtml(r.note)}</div>` : ""}
+              </div>
+              <div style="display:flex;gap:4px;">
+                <a class="btn btn-sage btn-sm" href="${gcalUrl}" target="_blank" rel="noopener" style="text-decoration:none;">＋日曆</a>
+                <button class="btn btn-secondary btn-sm" onclick="editDayRecord('${r.id}', '${dateStr}')">修改</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteRecord('${r.id}', true)">刪除</button>
               </div>
             </div>
-            <div style="font-size:0.82rem; color:var(--text-sub);">${escapeHtml(r.note || '無備註')}</div>
-            <div style="display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px; margin-top:4px;">
-              <a class="btn btn-sage btn-xs" href="${gcalUrl}" target="_blank" rel="noopener noreferrer">＋Google 月曆</a>
-              <button class="btn btn-outline btn-xs" onclick="closeModal('modalDayDetail'); openEditRecord('${r.id}');">編輯</button>
-              <button class="btn btn-rose btn-xs" onclick="deleteRecord('${r.id}', true)">刪除</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-      openModal('modalDayDetail');
-    }
-
-    /* ==========================================================================
-       人員管理
-       ========================================================================== */
-    function renderPeopleModal() {
-      const el = document.getElementById('peopleListContainer');
-      el.innerHTML = state.users.map(u => {
-        const active = u.id === state.activeUserId;
-        return `
-          <div class="list-item ${active ? 'is-active' : ''}">
-            <div style="font-weight:700; font-size:0.9rem;">
-              ${escapeHtml(u.name)} ${active ? '<span class="badge badge-primary" style="margin-left:4px;">目前檢視</span>' : ''}
-            </div>
-            <div style="display:flex; gap:6px;">
-              ${!active ? `<button class="btn btn-soft btn-xs" onclick="switchPerson('${u.id}')">切換</button>` : ''}
-              <button class="btn btn-outline btn-xs" onclick="renamePerson('${u.id}')">重新命名</button>
-              <button class="btn btn-rose btn-xs" onclick="deletePerson('${u.id}')">刪除</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    window.switchPerson = function(id) {
-      state.activeUserId = id;
-      saveState();
-      renderPeopleModal();
-      renderAll();
-      showToast('已切換人員');
+          `;
+        }).join("");
+      }
+      openModal("dayModal");
     };
 
-    window.renamePerson = function(id) {
-      const u = state.users.find(x => x.id === id);
+    function resetDayRecordForm(yData) {
+      document.getElementById("drEditId").value = "";
+      document.getElementById("dayFormHeading").textContent = "＋ 新增當日休假";
+      document.getElementById("drSubmitBtn").textContent = "新增紀錄";
+      document.getElementById("drCancelEditBtn").classList.add("hidden");
+      document.getElementById("drSlot").value = "full";
+      document.getElementById("drNote").value = "";
+      const sel = document.getElementById("drCategory");
+      sel.innerHTML = yData.categories.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join("");
+    }
+
+    window.editDayRecord = function (recId, dateStr) {
+      const y = Number(dateStr.slice(0, 4));
+      const yData = ensureUserYear(state.activeUserId, y);
+      const r = yData.records.find(x => x.id === recId);
+      if (!r) return;
+      document.getElementById("drEditId").value = r.id;
+      document.getElementById("dayFormHeading").textContent = "✏️ 修改休假紀錄";
+      document.getElementById("drSubmitBtn").textContent = "儲存修改";
+      document.getElementById("drCancelEditBtn").classList.remove("hidden");
+      document.getElementById("drCategory").value = r.categoryId;
+      document.getElementById("drSlot").value = r.slot;
+      document.getElementById("drNote").value = r.note || "";
+    };
+
+    document.getElementById("drCancelEditBtn").addEventListener("click", () => {
+      const dateStr = document.getElementById("drDate").value;
+      resetDayRecordForm(ensureUserYear(state.activeUserId, Number(dateStr.slice(0, 4))));
+    });
+
+    document.getElementById("dayRecordForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const dateStr = document.getElementById("drDate").value;
+      const editId = document.getElementById("drEditId").value;
+      const categoryId = document.getElementById("drCategory").value;
+      const slot = document.getElementById("drSlot").value;
+      const note = document.getElementById("drNote").value.trim();
+      const yData = ensureUserYear(state.activeUserId, Number(dateStr.slice(0, 4)));
+
+      if (hasSlotConflict(yData.records, dateStr, slot, editId || null)) {
+        showToast("此日期該時段已有休假紀錄，請調整時段！");
+        return;
+      }
+
+      if (editId) {
+        const idx = yData.records.findIndex(r => r.id === editId);
+        if (idx !== -1) yData.records[idx] = { ...yData.records[idx], categoryId, slot, note };
+        showToast("已更新休假紀錄");
+      } else {
+        yData.records.push({ id: "rec_" + uid(), date: dateStr, categoryId, slot, note });
+        showToast("已新增休假紀錄");
+      }
+      saveState();
+      renderAll();
+      openDayModal(dateStr);
+    });
+
+    window.deleteRecord = function (recId, refreshModal = false) {
+      if (!confirm("確定要刪除這筆休假紀錄嗎？")) return;
+      const yData = getCurrentYearData();
+      const target = yData.records.find(r => r.id === recId);
+      const dateStr = target?.date;
+      yData.records = yData.records.filter(r => r.id !== recId);
+      saveState();
+      renderAll();
+      showToast("已刪除紀錄");
+      if (refreshModal && dateStr) openDayModal(dateStr);
+    };
+
+    // Quick Add Form (Single or Range Continuous)
+    document.getElementById("qaStartDate").addEventListener("change", e => {
+      const endEl = document.getElementById("qaEndDate");
+      if (!endEl.value || endEl.value < e.target.value) endEl.value = e.target.value;
+      updateQuickAddPreview();
+    });
+    document.getElementById("qaEndDate").addEventListener("change", updateQuickAddPreview);
+    document.getElementById("qaSingleSlot").addEventListener("change", updateQuickAddPreview);
+    document.getElementById("qaStartSlot").addEventListener("change", updateQuickAddPreview);
+    document.getElementById("qaEndSlot").addEventListener("change", updateQuickAddPreview);
+
+    document.getElementById("quickAddForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const startStr = document.getElementById("qaStartDate").value;
+      const endStr = document.getElementById("qaEndDate").value;
+      const categoryId = document.getElementById("qaCategory").value;
+      const note = document.getElementById("qaNote").value.trim();
+
+      if (!startStr || !endStr || endStr < startStr) {
+        showToast("請確認開始與結束日期");
+        return;
+      }
+
+      const items = expandDateRange(
+        startStr,
+        endStr,
+        document.getElementById("qaStartSlot").value,
+        document.getElementById("qaEndSlot").value,
+        document.getElementById("qaSingleSlot").value
+      );
+
+      let added = 0;
+      let skipped = 0;
+      items.forEach(it => {
+        const y = Number(it.date.slice(0, 4));
+        const yData = ensureUserYear(state.activeUserId, y);
+        if (hasSlotConflict(yData.records, it.date, it.slot)) {
+          skipped++;
+          return;
+        }
+        // Ensure category exists in target year if spanning across years
+        if (!yData.categories.some(c => c.id === categoryId)) {
+          const srcCat = getCurrentYearData().categories.find(c => c.id === categoryId);
+          if (srcCat) yData.categories.push({ ...srcCat, carryOver: 0 });
+        }
+        yData.records.push({ id: "rec_" + uid(), date: it.date, categoryId, slot: it.slot, note });
+        added++;
+      });
+
+      saveState();
+      renderAll();
+      document.getElementById("qaNote").value = "";
+      if (added > 0) {
+        showToast(`已成功登記 ${added} 天紀錄${skipped > 0 ? `（略過 ${skipped} 天重複時段）` : ""}`);
+      } else {
+        showToast("所有選擇的時段皆已有紀錄，未新增任何資料");
+      }
+    });
+
+    // Category Modal
+    window.openCatModal = function (catId = null) {
+      const yData = getCurrentYearData();
+      if (catId) {
+        const c = yData.categories.find(x => x.id === catId);
+        if (!c) return;
+        document.getElementById("catModalTitle").textContent = "編輯假別";
+        document.getElementById("catEditId").value = c.id;
+        document.getElementById("catNameInput").value = c.name;
+        document.getElementById("catCarryInput").value = c.carryOver || 0;
+        document.getElementById("catQuotaInput").value = c.quota || 0;
+        document.getElementById("catColorInput").value = c.color || "#6B8EAD";
+        document.getElementById("catCountInTotalInput").checked = !!c.countInTotal;
+      } else {
+        document.getElementById("catModalTitle").textContent = "新增假別";
+        document.getElementById("catEditId").value = "";
+        document.getElementById("catNameInput").value = "";
+        document.getElementById("catCarryInput").value = 0;
+        document.getElementById("catQuotaInput").value = 0;
+        document.getElementById("catColorInput").value = "#6B8EAD";
+        document.getElementById("catCountInTotalInput").checked = true;
+      }
+      openModal("catModal");
+    };
+
+    document.getElementById("addCatBtn").addEventListener("click", () => openCatModal(null));
+
+    document.getElementById("catForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const yData = getCurrentYearData();
+      const editId = document.getElementById("catEditId").value;
+      const obj = {
+        name: document.getElementById("catNameInput").value.trim(),
+        carryOver: Number(document.getElementById("catCarryInput").value) || 0,
+        quota: Number(document.getElementById("catQuotaInput").value) || 0,
+        color: document.getElementById("catColorInput").value,
+        countInTotal: document.getElementById("catCountInTotalInput").checked
+      };
+      if (editId) {
+        const idx = yData.categories.findIndex(c => c.id === editId);
+        if (idx !== -1) yData.categories[idx] = { ...yData.categories[idx], ...obj };
+        showToast("已更新假別設定");
+      } else {
+        yData.categories.push({ id: "cat_" + uid(), ...obj });
+        showToast("已新增假別");
+      }
+      saveState();
+      closeModal("catModal");
+      renderAll();
+    });
+
+    window.deleteCategory = function (catId) {
+      const yData = getCurrentYearData();
+      const hasRecs = yData.records.some(r => r.categoryId === catId);
+      if (!confirm(hasRecs ? "此假別已有休假紀錄，刪除後紀錄會顯示為已刪除假別，確定刪除嗎？" : "確定刪除此假別嗎？")) return;
+      yData.categories = yData.categories.filter(c => c.id !== catId);
+      saveState();
+      renderAll();
+      showToast("已刪除假別");
+    };
+
+    document.getElementById("autoCarryBtn").addEventListener("click", () => {
+      const prevYear = state.activeYear - 1;
+      const prevData = state.userData[state.activeUserId]?.[String(prevYear)];
+      if (!prevData) {
+        showToast(`找不到 ${prevYear} 年度的資料`);
+        return;
+      }
+      const prevStats = getCategoryStats(prevData);
+      const curData = getCurrentYearData();
+      let updated = 0;
+      curData.categories.forEach(c => {
+        const match = prevStats.find(ps => ps.id === c.id || ps.name === c.name);
+        if (match) {
+          c.carryOver = Math.max(0, roundHalf(match.remaining));
+          updated++;
+        }
+      });
+      saveState();
+      renderAll();
+      showToast(`已從 ${prevYear} 年帶入 ${updated} 個假別的餘假`);
+    });
+
+    // Holidays
+    document.getElementById("addHolidayBtn").addEventListener("click", () => {
+      document.getElementById("hlDateInput").value = `${state.activeYear}-01-01`;
+      document.getElementById("hlNameInput").value = "";
+      openModal("holidayModal");
+    });
+
+    document.getElementById("holidayForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const d = document.getElementById("hlDateInput").value;
+      const n = document.getElementById("hlNameInput").value.trim();
+      if (!d || !n) return;
+      state.customHolidays[d] = n;
+      saveState();
+      closeModal("holidayModal");
+      renderAll();
+      showToast("已新增自訂假日");
+    });
+
+    window.deleteCustomHoliday = function (dateStr) {
+      delete state.customHolidays[dateStr];
+      saveState();
+      renderAll();
+      showToast("已刪除自訂假日");
+    };
+
+    // Users Modal
+    function renderUsersList() {
+      const container = document.getElementById("usersListContainer");
+      container.innerHTML = state.users.map(u => `
+        <div class="day-rec-item">
+          <div style="font-weight:700;">${escapeHtml(u.name)} ${u.id === state.activeUserId ? `<span class="pill sage">目前使用</span>` : ""}</div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-secondary btn-sm" onclick="renameUser('${u.id}')">改名</button>
+            ${state.users.length > 1 ? `<button class="btn btn-danger btn-sm" onclick="deleteUser('${u.id}')">刪除</button>` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("manageUsersBtn").addEventListener("click", () => {
+      renderUsersList();
+      openModal("usersModal");
+    });
+
+    document.getElementById("addUserBtn").addEventListener("click", () => {
+      const input = document.getElementById("newUserNameInput");
+      const name = input.value.trim();
+      if (!name) return;
+      const id = "user_" + uid();
+      state.users.push({ id, name });
+      state.activeUserId = id;
+      ensureUserYear(id, state.activeYear);
+      input.value = "";
+      saveState();
+      renderUsersList();
+      renderAll();
+      showToast(`已新增人員「${name}」`);
+    });
+
+    window.renameUser = function (userId) {
+      const u = state.users.find(x => x.id === userId);
       if (!u) return;
-      const newName = prompt('請輸入新的人員名稱：', u.name);
+      const newName = prompt("輸入新的姓名：", u.name);
       if (newName && newName.trim()) {
         u.name = newName.trim();
         saveState();
-        renderPeopleModal();
+        renderUsersList();
         renderAll();
-        showToast('已更新人員名稱');
       }
     };
 
-    window.deletePerson = function(id) {
-      if (state.users.length <= 1) {
-        showToast('至少需保留一位人員。', 'warning');
-        return;
-      }
-      const u = state.users.find(x => x.id === id);
-      if (!u || !confirm(`確定要刪除「${u.name}」及其所有年度休假資料嗎？`)) return;
-      state.users = state.users.filter(x => x.id !== id);
-      if (state.activeUserId === id) state.activeUserId = state.users[0].id;
+    window.deleteUser = function (userId) {
+      if (state.users.length <= 1) return;
+      const u = state.users.find(x => x.id === userId);
+      if (!confirm(`確定刪除人員「${u?.name}」及其所有休假紀錄嗎？`)) return;
+      state.users = state.users.filter(x => x.id !== userId);
+      delete state.userData[userId];
+      if (state.activeUserId === userId) state.activeUserId = state.users[0].id;
       saveState();
-      renderPeopleModal();
+      renderUsersList();
       renderAll();
-      showToast(`已刪除「${u.name}」`);
+      showToast("已刪除人員");
     };
 
-    /* ==========================================================================
-       假別管理與去年度餘假帶入
-       ========================================================================== */
-    function renderSwatches(selected) {
-      document.getElementById('ltColor').value = selected;
-      document.getElementById('ltColorSwatches').innerHTML = MORANDI_SWATCHES.map(c =>
-        `<button type="button" class="swatch-btn ${c === selected ? 'selected' : ''}" style="background:${c};" onclick="renderSwatches('${c}')" aria-label="${c}"></button>`
-      ).join('');
-    }
-    window.renderSwatches = renderSwatches;
-
-    window.openLeaveTypeModal = function(editId = '') {
-      const yd = getCurrentYearData();
-      if (editId) {
-        const lt = yd.leaveTypes.find(x => x.id === editId);
-        if (!lt) return;
-        document.getElementById('leaveTypeModalTitle').textContent = '編輯假別與額度';
-        document.getElementById('ltEditId').value = lt.id;
-        document.getElementById('ltName').value = lt.name;
-        document.getElementById('ltCarryOver').value = Number(lt.carryOver) || 0;
-        document.getElementById('ltQuota').value = Number(lt.quota) || 0;
-        document.getElementById('ltIncludeInTotal').checked = !!lt.includeInTotal;
-        renderSwatches(lt.color || MORANDI_SWATCHES[0]);
-      } else {
-        document.getElementById('leaveTypeModalTitle').textContent = '新增假別';
-        document.getElementById('ltEditId').value = '';
-        document.getElementById('ltName').value = '';
-        document.getElementById('ltCarryOver').value = 0;
-        document.getElementById('ltQuota').value = 7;
-        document.getElementById('ltIncludeInTotal').checked = true;
-        renderSwatches(MORANDI_SWATCHES[Math.floor(Math.random() * MORANDI_SWATCHES.length)]);
-      }
-      openModal('modalLeaveType');
-    };
-
-    window.deleteLeaveType = function(id) {
-      const yd = getCurrentYearData();
-      const lt = yd.leaveTypes.find(x => x.id === id);
-      if (!lt) return;
-      const usedCount = yd.records.filter(r => r.typeId === id).length;
-      const msg = usedCount > 0
-        ? `假別「${lt.name}」已有 ${usedCount} 筆休假紀錄，確定仍要刪除嗎？`
-        : `確定要刪除假別「${lt.name}」嗎？`;
-      if (!confirm(msg)) return;
-      yd.leaveTypes = yd.leaveTypes.filter(x => x.id !== id);
-      saveState();
-      renderAll();
-      showToast(`已刪除假別「${lt.name}」`);
-    };
-
-    function autoCarryOverFromPrevYear() {
-      const user = getActiveUser();
-      const prevYear = state.activeYear - 1;
-      const prevData = user.years[prevYear];
-      if (!prevData) {
-        showToast(`找不到 ${prevYear} 年度的資料可供帶入。`, 'warning');
-        return;
-      }
-      const curData = getCurrentYearData();
-      const usedPrev = {};
-      prevData.records.forEach(r => {
-        const d = SESSION_MAP[r.session] ? SESSION_MAP[r.session].days : 0;
-        usedPrev[r.typeId] = (usedPrev[r.typeId] || 0) + d;
-      });
-
-      let count = 0;
-      curData.leaveTypes.forEach(curLt => {
-        const match = prevData.leaveTypes.find(p => p.name === curLt.name);
-        if (match) {
-          const prevAvail = (Number(match.carryOver) || 0) + (Number(match.quota) || 0);
-          const rem = Math.max(0, prevAvail - (usedPrev[match.id] || 0));
-          curLt.carryOver = Math.round(rem * 10) / 10;
-          count++;
-        }
-      });
-
-      if (count > 0) {
-        saveState();
-        renderAll();
-        showToast(`已從 ${prevYear} 年度帶入 ${count} 個假別的餘假！`);
-      } else {
-        showToast(`在 ${prevYear} 年度找不到同名假別可供帶入。`, 'warning');
-      }
-    }
-
-    /* ==========================================================================
-       編輯與刪除紀錄
-       ========================================================================== */
-    window.openEditRecord = function(id) {
-      const yd = getCurrentYearData();
-      const r = yd.records.find(x => x.id === id);
-      if (!r) return;
-      document.getElementById('editRecId').value = r.id;
-      document.getElementById('editRecDate').value = r.date;
-      document.getElementById('editRecType').innerHTML = yd.leaveTypes.map(lt =>
-        `<option value="${lt.id}" ${lt.id === r.typeId ? 'selected' : ''}>${escapeHtml(lt.name)}</option>`
-      ).join('');
-      const radio = document.querySelector(`input[name="editRecSession"][value="${r.session}"]`);
-      if (radio) radio.checked = true;
-      document.getElementById('editRecNote').value = r.note || '';
-      openModal('modalEditRecord');
-    };
-
-    window.deleteRecord = function(id, refreshDayModal = false) {
-      const yd = getCurrentYearData();
-      if (!confirm('確定要刪除這筆休假紀錄嗎？')) return;
-      yd.records = yd.records.filter(r => r.id !== id);
-      saveState();
-      renderAll();
-      if (refreshDayModal && activeDayDetailDate) {
-        openDayDetailModal(activeDayDetailDate);
-      }
-      showToast('已刪除休假紀錄');
-    };
-
-    /* ==========================================================================
-       JSON 匯出／匯入與 LINE 文字摘要
-       ========================================================================== */
-    function exportJson() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      const d = new Date();
-      a.href = url;
-      a.download = `假勤休假備份_${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}.json`;
-      document.body.appendChild(a);
+    // Export / Import JSON & Copy Summary
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `假勤備份_${formatDate(new Date())}.json`;
       a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      showToast('已匯出 JSON 備份檔');
-    }
+      URL.revokeObjectURL(a.href);
+      showToast("已下載 JSON 備份檔");
+    });
 
-    function importJson(file) {
+    document.getElementById("importJsonBtn").addEventListener("click", () => {
+      document.getElementById("importFileInput").click();
+    });
+
+    document.getElementById("importFileInput").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = ev => {
         try {
-          const parsed = normalizeData(JSON.parse(reader.result));
-          state = parsed;
-          calYear = state.activeYear;
+          const imported = JSON.parse(ev.target.result);
+          if (!imported.users || !imported.userData) throw new Error("格式不正確");
+          imported.customHolidays = imported.customHolidays || {};
+          state = imported;
           saveState();
           renderAll();
-          showToast('已成功匯入備份資料！');
+          showToast("備份匯入成功！");
         } catch (err) {
-          showToast('匯入失敗：' + (err.message || '檔案格式錯誤'), 'error');
+          alert("匯入失敗：檔案格式不正確。");
         }
       };
-      reader.readAsText(file, 'utf-8');
-    }
+      reader.readAsText(file);
+      e.target.value = "";
+    });
 
-    function copyLineSummary() {
+    document.getElementById("copySummaryBtn").addEventListener("click", () => {
       const user = getActiveUser();
-      const yd = getCurrentYearData();
-      const usedMap = {};
-      yd.leaveTypes.forEach(lt => { usedMap[lt.id] = 0; });
-      yd.records.forEach(r => {
-        const d = SESSION_MAP[r.session] ? SESSION_MAP[r.session].days : 0;
-        if (usedMap[r.typeId] !== undefined) usedMap[r.typeId] += d;
+      const yData = getCurrentYearData();
+      const stats = getCategoryStats(yData);
+      const lines = [`【${user.name}】${state.activeYear} 年度休假摘要`];
+      stats.forEach(s => {
+        const carryText = s.carry > 0 ? `（含前年餘假${s.carry}）` : "";
+        lines.push(`• ${s.name}：可用 ${s.totalAvail} 天${carryText}｜已休 ${s.used} 天｜剩餘 ${s.remaining} 天`);
       });
-
-      let totalCarry = 0, totalQuota = 0, totalUsed = 0;
-      const lines = [
-        `【${user.name}】${state.activeYear} 年度休假摘要`,
-        '━━━━━━━━━━━━━━'
-      ];
-      yd.leaveTypes.forEach(lt => {
-        const carry = Number(lt.carryOver) || 0;
-        const quota = Number(lt.quota) || 0;
-        const used = usedMap[lt.id] || 0;
-        const avail = carry + quota;
-        if (lt.includeInTotal) {
-          totalCarry += carry;
-          totalQuota += quota;
-          totalUsed += used;
-          const carryTxt = carry > 0 ? `（含前年餘 ${fmt(carry)}）` : '';
-          lines.push(`• ${lt.name}：已休 ${fmt(used)} / 可用 ${fmt(avail)} 天 ${carryTxt}→ 剩餘 ${fmt(avail - used)} 天`);
-        } else {
-          lines.push(`• ${lt.name}：已休 ${fmt(used)} 天（不計總額）`);
-        }
+      const text = lines.join("\n");
+      navigator.clipboard.writeText(text).then(() => {
+        showToast("已複製摘要，可直接貼到 LINE！");
+      }).catch(() => {
+        prompt("請複製以下文字：", text);
       });
-      const totalAvail = totalCarry + totalQuota;
-      lines.push('━━━━━━━━━━━━━━');
-      lines.push(`總可用：${fmt(totalAvail)} 天（前年餘 ${fmt(totalCarry)} + 今年 ${fmt(totalQuota)}）`);
-      lines.push(`已休：${fmt(totalUsed)} 天｜剩餘：${fmt(totalAvail - totalUsed)} 天`);
+    });
 
-      const text = lines.join('\n');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text)
-          .then(() => showToast('已複製適合 LINE 的文字摘要！'))
-          .catch(() => fallbackCopy(text));
-      } else {
-        fallbackCopy(text);
-      }
-    }
+    document.getElementById("exportIcsBtn").addEventListener("click", exportIcs);
 
-    function fallbackCopy(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('已複製適合 LINE 的文字摘要！');
-      } catch (e) {
-        showToast('複製失敗，請手動複製。', 'error');
-      }
-      ta.remove();
-    }
+    // Navigation & Filters
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        ["dashboard", "calendar", "records", "settings"].forEach(t => {
+          document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+        });
+        if (tab === "calendar") renderCalendar();
+      });
+    });
 
-    function changeActiveYear(newYear) {
-      const y = parseInt(newYear, 10);
-      if (Number.isNaN(y) || y < 1900 || y > 2999) {
-        document.getElementById('yearInput').value = state.activeYear;
-        return;
-      }
+    document.getElementById("dashGoSettingsBtn").addEventListener("click", () => {
+      document.querySelector('.tab-btn[data-tab="settings"]').click();
+    });
+
+    document.getElementById("userSelect").addEventListener("change", e => {
+      state.activeUserId = e.target.value;
+      saveState();
+      renderAll();
+    });
+
+    function changeYear(newYear) {
+      const y = Math.max(2000, Math.min(2100, Number(newYear) || 2026));
       state.activeYear = y;
-      calYear = y;
       saveState();
       renderAll();
     }
+    document.getElementById("prevYearBtn").addEventListener("click", () => changeYear(state.activeYear - 1));
+    document.getElementById("nextYearBtn").addEventListener("click", () => changeYear(state.activeYear + 1));
+    document.getElementById("yearInput").addEventListener("change", e => changeYear(e.target.value));
 
-    /* ==========================================================================
-       事件綁定
-       ========================================================================== */
-    function initEvents() {
-      // 頁籤切換
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-          document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-          btn.classList.add('active');
-          document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
-        });
-      });
-
-      document.getElementById('btnGoSettings').addEventListener('click', () => {
-        document.querySelector('.tab-btn[data-tab="settings"]').click();
-      });
-
-      // 人員與年度切換
-      document.getElementById('personSelect').addEventListener('change', e => {
-        state.activeUserId = e.target.value;
-        saveState();
-        renderAll();
-      });
-
-      document.getElementById('btnYearPrev').addEventListener('click', () => changeActiveYear(state.activeYear - 1));
-      document.getElementById('btnYearNext').addEventListener('click', () => changeActiveYear(state.activeYear + 1));
-      document.getElementById('yearInput').addEventListener('change', e => changeActiveYear(e.target.value));
-
-      // 管理人員
-      document.getElementById('btnManagePeople').addEventListener('click', () => {
-        renderPeopleModal();
-        openModal('modalPeople');
-      });
-
-      document.getElementById('addPersonForm').addEventListener('submit', e => {
-        e.preventDefault();
-        const input = document.getElementById('newPersonName');
-        const name = input.value.trim();
-        if (!name) return;
-        const newUser = { id: uid('u'), name, years: {} };
-        ensureYearData(newUser, state.activeYear);
-        state.users.push(newUser);
-        state.activeUserId = newUser.id;
-        input.value = '';
-        saveState();
-        renderPeopleModal();
-        renderAll();
-        showToast(`已新增並切換至「${name}」`);
-      });
-
-      // 新增休假（表單）
-      document.getElementById('addRecordForm').addEventListener('submit', e => {
-        e.preventDefault();
-        const date = document.getElementById('recDate').value;
-        const typeId = document.getElementById('recType').value;
-        const session = document.querySelector('input[name="recSession"]:checked').value;
-        const note = document.getElementById('recNote').value.trim();
-        if (!date || !typeId) {
-          showToast('請選擇日期與假別。', 'warning');
-          return;
-        }
-        const recYear = Number(date.slice(0, 4));
-        const targetData = ensureYearData(getActiveUser(), recYear);
-        if (hasSessionConflict(targetData.records, date, session)) {
-          showToast('該日期此時段已有休假紀錄，請確認是否重複！', 'warning');
-          return;
-        }
-        targetData.records.push({ id: uid('r'), date, typeId, session, note });
-        if (recYear !== state.activeYear) {
-          state.activeYear = recYear;
-          calYear = recYear;
-        }
-        document.getElementById('recNote').value = '';
-        saveState();
-        renderAll();
-        showToast('已成功登記休假！');
-      });
-
-      // 月曆快速新增表單
-      document.getElementById('quickAddForm').addEventListener('submit', e => {
-        e.preventDefault();
-        const date = document.getElementById('qaDate').value;
-        const typeId = document.getElementById('qaType').value;
-        const session = document.querySelector('input[name="qaSession"]:checked').value;
-        const note = document.getElementById('qaNote').value.trim();
-        const recYear = Number(date.slice(0, 4));
-        const targetData = ensureYearData(getActiveUser(), recYear);
-        if (hasSessionConflict(targetData.records, date, session)) {
-          showToast('該日期此時段已有休假紀錄，請改選其他時段！', 'warning');
-          return;
-        }
-        targetData.records.push({ id: uid('r'), date, typeId, session, note });
-        if (recYear !== state.activeYear) {
-          state.activeYear = recYear;
-          calYear = recYear;
-        }
-        saveState();
-        closeModal('modalQuickAdd');
-        renderAll();
-        showToast(`已在 ${date} 新增休假紀錄！`);
-      });
-
-      // 當日明細補登同日其他時段
-      document.getElementById('btnDayDetailAddMore').addEventListener('click', () => {
-        if (!activeDayDetailDate) return;
-        const yd = getCurrentYearData();
-        const list = yd.records.filter(r => r.date === activeDayDetailDate);
-        const hasAm = list.some(r => r.session === 'am');
-        const suggested = hasAm ? 'pm' : 'am';
-        closeModal('modalDayDetail');
-        openQuickAddModal(activeDayDetailDate, suggested);
-      });
-
-      // 編輯休假表單
-      document.getElementById('editRecordForm').addEventListener('submit', e => {
-        e.preventDefault();
-        const yd = getCurrentYearData();
-        const id = document.getElementById('editRecId').value;
-        const date = document.getElementById('editRecDate').value;
-        const typeId = document.getElementById('editRecType').value;
-        const session = document.querySelector('input[name="editRecSession"]:checked').value;
-        const note = document.getElementById('editRecNote').value.trim();
-        if (hasSessionConflict(yd.records, date, session, id)) {
-          showToast('該日期此時段已有其他休假紀錄，請調整時段。', 'warning');
-          return;
-        }
-        const r = yd.records.find(x => x.id === id);
-        if (r) {
-          r.date = date;
-          r.typeId = typeId;
-          r.session = session;
-          r.note = note;
-        }
-        saveState();
-        closeModal('modalEditRecord');
-        renderAll();
-        showToast('已更新休假紀錄');
-      });
-
-      // 假別設定表單
-      document.getElementById('btnAddLeaveType').addEventListener('click', () => openLeaveTypeModal());
-      document.getElementById('btnAutoCarryOver').addEventListener('click', autoCarryOverFromPrevYear);
-
-      // 自訂國定假日／補假表單
-      document.getElementById('addHolidayForm').addEventListener('submit', e => {
-        e.preventDefault();
-        const date = document.getElementById('holDate').value;
-        const name = document.getElementById('holName').value.trim();
-        if (!date || !name) return;
-        if (!state.customHolidays) state.customHolidays = {};
-        state.customHolidays[date] = name;
-        if (Array.isArray(state.hiddenBuiltinHolidays)) {
-          state.hiddenBuiltinHolidays = state.hiddenBuiltinHolidays.filter(d => d !== date);
-        }
-        document.getElementById('holName').value = '';
-        const hYear = Number(date.slice(0, 4));
-        if (hYear !== state.activeYear) {
-          state.activeYear = hYear;
-          calYear = hYear;
-        }
-        saveState();
-        renderAll();
-        showToast(`已新增假日「${name}」（${date}）`);
-      });
-
-      document.getElementById('leaveTypeForm').addEventListener('submit', e => {
-        e.preventDefault();
-        const yd = getCurrentYearData();
-        const editId = document.getElementById('ltEditId').value;
-        const name = document.getElementById('ltName').value.trim();
-        const color = document.getElementById('ltColor').value || MORANDI_SWATCHES[0];
-        const carryOver = Math.max(0, parseFloat(document.getElementById('ltCarryOver').value) || 0);
-        const quota = Math.max(0, parseFloat(document.getElementById('ltQuota').value) || 0);
-        const includeInTotal = document.getElementById('ltIncludeInTotal').checked;
-        if (!name) return;
-
-        if (editId) {
-          const lt = yd.leaveTypes.find(x => x.id === editId);
-          if (lt) {
-            lt.name = name;
-            lt.color = color;
-            lt.carryOver = carryOver;
-            lt.quota = quota;
-            lt.includeInTotal = includeInTotal;
-          }
-          showToast('已更新假別與額度');
-        } else {
-          yd.leaveTypes.push({ id: uid('lt'), name, color, carryOver, quota, includeInTotal });
-          showToast(`已新增假別「${name}」`);
-        }
-        saveState();
-        closeModal('modalLeaveType');
-        renderAll();
-      });
-
-      // 篩選搜尋
-      document.getElementById('filterType').addEventListener('change', renderRecordsTable);
-      document.getElementById('filterKeyword').addEventListener('input', renderRecordsTable);
-
-      // 月曆導覽
-      document.getElementById('btnPrevMonth').addEventListener('click', () => {
-        calMonth--;
-        if (calMonth < 0) { calMonth = 11; calYear--; }
-        if (calYear !== state.activeYear) state.activeYear = calYear;
-        renderAll();
-      });
-      document.getElementById('btnNextMonth').addEventListener('click', () => {
-        calMonth++;
-        if (calMonth > 11) { calMonth = 0; calYear++; }
-        if (calYear !== state.activeYear) state.activeYear = calYear;
-        renderAll();
-      });
-      document.getElementById('btnCalToday').addEventListener('click', () => {
-        const now = new Date();
-        calYear = now.getFullYear();
-        calMonth = now.getMonth();
-        state.activeYear = calYear;
-        renderAll();
-      });
-
-      // 匯出 / 匯入 / 摘要
-      document.getElementById('btnExportIcs').addEventListener('click', exportIcs);
-      document.getElementById('btnExportJson').addEventListener('click', exportJson);
-      document.getElementById('btnImportJson').addEventListener('click', () => {
-        document.getElementById('importFileInput').click();
-      });
-      document.getElementById('importFileInput').addEventListener('change', e => {
-        const file = e.target.files[0];
-        if (file) importJson(file);
-        e.target.value = '';
-      });
-      document.getElementById('btnCopySummary').addEventListener('click', copyLineSummary);
-
-      // 彈窗關閉
-      document.querySelectorAll('[data-close]').forEach(btn => {
-        btn.addEventListener('click', () => closeModal(btn.dataset.close));
-      });
-      document.querySelectorAll('.modal-backdrop').forEach(bd => {
-        bd.addEventListener('click', e => {
-          if (e.target === bd) bd.classList.remove('open');
-        });
-      });
-    }
-
-    // 啟動應用程式
-    (function init() {
-      state = loadState();
-      const now = new Date();
-      calYear = state.activeYear;
-      calMonth = now.getMonth();
-      document.getElementById('recDate').value =
-        `${state.activeYear}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
-      initEvents();
+    document.getElementById("calPrevMonthBtn").addEventListener("click", () => {
+      if (state.calMonth === 1) { state.calMonth = 12; state.activeYear--; }
+      else state.calMonth--;
+      saveState();
       renderAll();
-    })();
+    });
+    document.getElementById("calNextMonthBtn").addEventListener("click", () => {
+      if (state.calMonth === 12) { state.calMonth = 1; state.activeYear++; }
+      else state.calMonth++;
+      saveState();
+      renderAll();
+    });
+    document.getElementById("calTodayBtn").addEventListener("click", () => {
+      const now = new Date();
+      state.activeYear = now.getFullYear();
+      state.calMonth = now.getMonth() + 1;
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("filterCatSelect").addEventListener("change", renderRecordsTable);
+    document.getElementById("filterSlotSelect").addEventListener("change", renderRecordsTable);
+    document.getElementById("filterSearchInput").addEventListener("input", renderRecordsTable);
+
+    // Init default dates
+    const todayDefault = `${state.activeYear}-01-01`;
+    document.getElementById("qaStartDate").value = formatDate(new Date()).startsWith(String(state.activeYear))
+      ? formatDate(new Date()) : todayDefault;
+    document.getElementById("qaEndDate").value = document.getElementById("qaStartDate").value;
+
+    renderAll();
   </script>
 </body>
 </html>
