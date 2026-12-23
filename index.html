@@ -899,8 +899,9 @@
             <div class="cal-month-title" id="calMonthTitle">2026 年 1 月</div>
             <button class="btn btn-secondary btn-sm" id="calNextMonthBtn">下月 ›</button>
           </div>
-          <div style="display:flex;gap:8px;align-items:center;">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <button class="btn btn-secondary btn-sm" id="calTodayBtn">回到本月</button>
+            <button class="btn btn-sage btn-sm" id="calExportIcsBtn">📆 匯出 Google 日曆 (.ics)</button>
             <span style="font-size:0.8rem;color:var(--text-muted);">點選任何日期可直接新增或編輯</span>
           </div>
         </div>
@@ -979,11 +980,14 @@
 
       <div class="card">
         <div class="card-header">
-          <div class="card-title">🎌 自訂國定假日／補假管理（<span id="holidayYearLabel">2026</span> 年）</div>
-          <button class="btn btn-secondary btn-sm" id="addHolidayBtn">＋ 新增自訂假日</button>
+          <div class="card-title">🎌 國定假日／補假管理（<span id="holidayYearLabel">2026</span> 年）</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" id="fetchHolidaysBtn">🌐 抓取當年度假日</button>
+            <button class="btn btn-secondary btn-sm" id="addHolidayBtn">＋ 新增自訂假日</button>
+          </div>
         </div>
         <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:10px;">
-          系統已內建 2025–2027 年台灣主要國定假日，您也可以在下方新增未來年份或自訂紀念日／補假。
+          系統已內建 2025–2027 年台灣主要國定假日。點擊「抓取當年度假日」可線上抓取行政院人事行政總處整理的台灣開放日曆資料（需連網），抓取後會永久儲存在瀏覽器中；您也可以手動新增自訂紀念日／補假。
         </p>
         <div class="table-wrap">
           <table>
@@ -2137,6 +2141,45 @@
     });
 
     document.getElementById("exportIcsBtn").addEventListener("click", exportIcs);
+    document.getElementById("calExportIcsBtn").addEventListener("click", exportIcs);
+
+    // Fetch annual Taiwan holidays from open CDN (ruyut/TaiwanCalendar)
+    document.getElementById("fetchHolidaysBtn").addEventListener("click", async () => {
+      const year = state.activeYear;
+      const btn = document.getElementById("fetchHolidaysBtn");
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "⏳ 抓取中...";
+      try {
+        const url = `https://cdn.jsdelivr.net/gh/ruyut/TaiwanCalendar/data/${year}.json`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!Array.isArray(data)) throw new Error("資料格式非陣列");
+
+        let count = 0;
+        data.forEach(item => {
+          // Only save named holidays / make-up holidays (exclude regular unnamed weekends)
+          if (item.isHoliday && item.description && String(item.description).trim() !== "") {
+            const raw = String(item.date);
+            if (raw.length === 8) {
+              const dateStr = `${raw.slice(0, 4)}-${raw.slice(4, 6)}-${raw.slice(6, 8)}`;
+              state.customHolidays[dateStr] = String(item.description).trim();
+              count++;
+            }
+          }
+        });
+        saveState();
+        renderAll();
+        showToast(`✅ 已成功抓取並更新 ${year} 年共 ${count} 筆國定假日！`);
+      } catch (err) {
+        console.warn("抓取假日失敗", err);
+        showToast(`⚠️ 無法線上抓取 ${year} 年假日（可能尚無資料或網路受限），已保留內建／既有資料`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origText;
+      }
+    });
 
     // Navigation & Filters
     document.querySelectorAll(".tab-btn").forEach(btn => {
