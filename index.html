@@ -644,6 +644,17 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .cal-incident {
+      font-size: 0.70rem;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border: 1px dashed currentColor;
+      background: rgba(255,255,255,0.85);
+    }
 
     .cal-legend {
       display: flex;
@@ -823,13 +834,17 @@
     <section id="tab-dashboard">
       <div class="summary-grid" id="summaryCards"></div>
 
-      <!-- Quick Add Leave (Single or Range) -->
+      <!-- Quick Add Leave / Incident (Single or Range) -->
       <div class="card">
         <div class="card-header">
-          <div class="card-title">➕ 快速登記休假（支援單天／區間連續排休）</div>
-          <span style="font-size:0.78rem;color:var(--text-muted);">排休制：連續登記包含六日與國定假日，不自動略過</span>
+          <div class="card-title">➕ 快速登記（休假／事故・支援單天與區間）</div>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" id="qaModeLeaveBtn">登記休假</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="qaModeIncidentBtn">登記事故 (留守等)</button>
+          </div>
         </div>
         <form id="quickAddForm">
+          <input type="hidden" id="qaMode" value="leave" />
           <div class="form-grid">
             <div class="form-field">
               <label for="qaStartDate">開始日期</label>
@@ -888,6 +903,15 @@
         </div>
         <div class="cat-progress-grid" id="categoryProgressGrid"></div>
       </div>
+
+      <!-- Incident Stats (only counts days) -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📌 事故類別統計（只計算天數，不扣假）</div>
+          <button class="btn btn-secondary btn-sm" id="dashGoIncSettingsBtn">⚙️ 管理事故類別</button>
+        </div>
+        <div class="cat-progress-grid" id="incidentStatsGrid"></div>
+      </div>
     </section>
 
     <!-- TAB 2: Interactive Calendar -->
@@ -911,6 +935,7 @@
           <span class="legend-item"><span class="legend-box" style="background:var(--weekend-bg);"></span> 週末例假（排休可登記，不自動略過）</span>
           <span class="legend-item"><span class="legend-box" style="background:var(--rose-light);border-color:#E7CECE;"></span> 國定假日（內建 2025–2027 台灣假日）</span>
           <span class="legend-item"><span class="legend-box" style="background:var(--primary);"></span> 已登記休假</span>
+          <span class="legend-item"><span class="legend-box" style="background:#fff;border:1.5px dashed #7D8597;"></span> 事故（留守／自定義，不扣假）</span>
         </div>
       </div>
     </section>
@@ -948,6 +973,31 @@
           </table>
         </div>
       </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📌 年度事故明細（只計算天數，不扣假）</div>
+          <div class="filter-bar" style="margin-bottom:0;">
+            <select id="filterIncCatSelect"><option value="">全部事故類別</option></select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>日期</th>
+                <th>星期</th>
+                <th>事故類別</th>
+                <th>時段</th>
+                <th>天數</th>
+                <th>備註</th>
+                <th style="text-align:right;">操作</th>
+              </tr>
+            </thead>
+            <tbody id="incidentRecordsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
     <!-- TAB 4: Settings (Categories & Holidays) -->
@@ -974,6 +1024,25 @@
               </tr>
             </thead>
             <tbody id="categoriesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📌 事故類別設定（如：留守、公差、受訓｜只統計天數，不扣假）</div>
+          <button class="btn btn-primary btn-sm" id="addIncCatBtn">＋ 新增事故類別</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>事故類別名稱</th>
+                <th>標籤顏色</th>
+                <th style="text-align:right;">操作</th>
+              </tr>
+            </thead>
+            <tbody id="incCategoriesTableBody"></tbody>
           </table>
         </div>
       </div>
@@ -1077,13 +1146,20 @@
       <div id="dayModalHolidayBanner" class="hidden" style="background:var(--rose-light);color:#9F5D5D;padding:8px 12px;border-radius:8px;font-size:0.85rem;font-weight:700;margin-bottom:12px;"></div>
       <div id="dayModalRecords"></div>
       <div style="border-top:1px solid var(--border);margin-top:14px;padding-top:14px;">
-        <div style="font-size:0.9rem;font-weight:700;margin-bottom:10px;color:var(--primary);" id="dayFormHeading">＋ 新增當日休假</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px;">
+          <div style="font-size:0.9rem;font-weight:700;color:var(--primary);" id="dayFormHeading">＋ 新增當日紀錄</div>
+          <div style="display:flex;gap:4px;">
+            <button type="button" class="btn btn-primary btn-sm" id="drTypeLeaveBtn">休假</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="drTypeIncBtn">事故</button>
+          </div>
+        </div>
         <form id="dayRecordForm">
           <input type="hidden" id="drEditId" />
+          <input type="hidden" id="drRecordType" value="leave" />
           <input type="hidden" id="drDate" />
           <div class="form-grid" style="margin-bottom:10px;">
             <div class="form-field">
-              <label for="drCategory">假別</label>
+              <label for="drCategory" id="drCatLabel">假別</label>
               <select id="drCategory" required></select>
             </div>
             <div class="form-field">
@@ -1130,6 +1206,31 @@
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-close="holidayModal">取消</button>
           <button type="submit" class="btn btn-primary">儲存假日</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Incident Category Add/Edit -->
+  <div class="modal-backdrop" id="incCatModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="incCatModalTitle">新增事故類別</div>
+        <button class="btn-icon" data-close="incCatModal">✕</button>
+      </div>
+      <form id="incCatForm">
+        <input type="hidden" id="incCatEditId" />
+        <div class="form-field" style="margin-bottom:10px;">
+          <label for="incCatNameInput">事故類別名稱</label>
+          <input type="text" id="incCatNameInput" required placeholder="例如：留守、公差、受訓、值日" />
+        </div>
+        <div class="form-field" style="margin-bottom:10px;">
+          <label for="incCatColorInput">標籤顏色</label>
+          <input type="color" id="incCatColorInput" value="#7D8597" style="height:38px;padding:2px;width:100%;" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="incCatModal">取消</button>
+          <button type="submit" class="btn btn-primary">儲存事故類別</button>
         </div>
       </form>
     </div>
@@ -1213,6 +1314,13 @@
       ];
     }
 
+    function defaultIncidentCategories() {
+      return [
+        { id: "inc_duty", name: "留守", color: "#6D7B8D" },
+        { id: "inc_custom", name: "自定義事故", color: "#9C7A65" }
+      ];
+    }
+
     function createInitialState() {
       const u1 = "user_" + uid();
       return {
@@ -1273,11 +1381,18 @@
         state.userData[userId][yStr] = { categories: cats, records: [] };
       }
       // Ensure carryOver field exists on every category (backward compatibility)
-      state.userData[userId][yStr].categories.forEach(c => {
+      const yd = state.userData[userId][yStr];
+      yd.categories.forEach(c => {
         if (typeof c.carryOver !== "number" || isNaN(c.carryOver)) c.carryOver = 0;
         if (typeof c.quota !== "number" || isNaN(c.quota)) c.quota = 0;
       });
-      return state.userData[userId][yStr];
+      if (!Array.isArray(yd.incidentCategories) || yd.incidentCategories.length === 0) {
+        yd.incidentCategories = defaultIncidentCategories();
+      }
+      if (!Array.isArray(yd.incidents)) {
+        yd.incidents = [];
+      }
+      return yd;
     }
 
     function getCurrentYearData() {
@@ -1415,13 +1530,15 @@
         </div>
       `;
 
-      // Populate Quick Add Category Dropdown
+      // Populate Quick Add Category Dropdown based on mode (leave vs incident)
+      const qaMode = document.getElementById("qaMode").value;
       const qaCat = document.getElementById("qaCategory");
       const prevVal = qaCat.value;
-      qaCat.innerHTML = yData.categories
+      const srcList = qaMode === "incident" ? yData.incidentCategories : yData.categories;
+      qaCat.innerHTML = srcList
         .map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`)
         .join("");
-      if (prevVal && yData.categories.some(c => c.id === prevVal)) qaCat.value = prevVal;
+      if (prevVal && srcList.some(c => c.id === prevVal)) qaCat.value = prevVal;
 
       // Category progress cards
       const grid = document.getElementById("categoryProgressGrid");
@@ -1448,6 +1565,30 @@
             <div class="cat-progress-meta">
               <span>已休 <strong>${s.used}</strong> / 可用 <strong>${s.totalAvail}</strong> 天</span>
               <span>${s.carry > 0 ? `含前年餘假 ${s.carry} 天` : `今年額度 ${s.quota} 天`}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Incident Stats Grid (only counts days)
+      const incGrid = document.getElementById("incidentStatsGrid");
+      const incUsedMap = {};
+      yData.incidents.forEach(r => {
+        incUsedMap[r.categoryId] = (incUsedMap[r.categoryId] || 0) + (SLOT_DAYS[r.slot] || 0);
+      });
+      incGrid.innerHTML = yData.incidentCategories.map(c => {
+        const days = roundHalf(incUsedMap[c.id] || 0);
+        return `
+          <div class="cat-progress-item" style="border-style:dashed;">
+            <div class="cat-progress-top">
+              <div class="cat-badge">
+                <span class="color-dot" style="background:${c.color};"></span>
+                ${escapeHtml(c.name)}
+              </div>
+              <span class="pill">累計 ${days} 天</span>
+            </div>
+            <div class="cat-progress-meta" style="margin-top:4px;">
+              <span>僅統計天數，不扣減任何休假額度</span>
             </div>
           </div>
         `;
@@ -1531,10 +1672,17 @@
         if (holidayName) classes.push("holiday");
         if (dateStr === todayStr) classes.push("today");
 
+        const incCatMap = Object.fromEntries(yData.incidentCategories.map(c => [c.id, c]));
+        const dayIncs = yData.incidents.filter(r => r.date === dateStr);
         const eventsHtml = dayRecs.map(r => {
           const cat = catMap[r.categoryId] || { name: "未分類", color: "#6B8EAD" };
           const slotShort = r.slot === "full" ? "" : (r.slot === "am" ? " [上]" : " [下]");
           return `<div class="cal-event" style="background:${cat.color};" title="${escapeHtml(cat.name)} ${SLOT_LABELS[r.slot]} ${escapeHtml(r.note || "")}">${escapeHtml(cat.name)}${slotShort}</div>`;
+        }).join("");
+        const incsHtml = dayIncs.map(r => {
+          const cat = incCatMap[r.categoryId] || { name: "事故", color: "#6D7B8D" };
+          const slotShort = r.slot === "full" ? "" : (r.slot === "am" ? " [上]" : " [下]");
+          return `<div class="cal-incident" style="color:${cat.color};" title="事故：${escapeHtml(cat.name)} ${SLOT_LABELS[r.slot]} ${escapeHtml(r.note || "")}">${escapeHtml(cat.name)}${slotShort}</div>`;
         }).join("");
 
         html += `
@@ -1545,6 +1693,7 @@
             </div>
             ${holidayName ? `<div class="cal-holiday-name" title="${escapeHtml(holidayName)}">${escapeHtml(holidayName)}</div>` : ""}
             ${eventsHtml}
+            ${incsHtml}
           </div>
         `;
       }
@@ -1603,6 +1752,39 @@
           </tr>
         `;
       }).join("");
+
+      // Incident Records Table
+      const incCatMap = Object.fromEntries(yData.incidentCategories.map(c => [c.id, c]));
+      const incFilter = document.getElementById("filterIncCatSelect");
+      const prevInc = incFilter.value;
+      incFilter.innerHTML = `<option value="">全部事故類別</option>` +
+        yData.incidentCategories.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join("");
+      incFilter.value = prevInc;
+
+      let incList = [...yData.incidents].sort((a, b) => a.date.localeCompare(b.date));
+      if (incFilter.value) incList = incList.filter(r => r.categoryId === incFilter.value);
+      const incBody = document.getElementById("incidentRecordsTableBody");
+      if (incList.length === 0) {
+        incBody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:18px;">目前沒有事故紀錄</td></tr>`;
+      } else {
+        incBody.innerHTML = incList.map(r => {
+          const cat = incCatMap[r.categoryId] || { name: "已刪除事故", color: "#6D7B8D" };
+          return `
+            <tr>
+              <td style="font-weight:600;white-space:nowrap;">${r.date}</td>
+              <td>${getWeekdayText(r.date)}</td>
+              <td><span class="cat-badge"><span class="color-dot" style="background:${cat.color};"></span>${escapeHtml(cat.name)}</span></td>
+              <td><span class="pill">${SLOT_LABELS[r.slot]}</span></td>
+              <td>${SLOT_DAYS[r.slot]}</td>
+              <td>${escapeHtml(r.note || "—")}</td>
+              <td style="text-align:right;white-space:nowrap;">
+                <button class="btn btn-secondary btn-sm" onclick="openDayModal('${r.date}')">編輯</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteIncident('${r.id}')">刪除</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
     }
 
     function renderSettings() {
@@ -1625,6 +1807,19 @@
           </tr>
         `;
       }).join("");
+
+      // Incident categories table
+      const incTbody = document.getElementById("incCategoriesTableBody");
+      incTbody.innerHTML = yData.incidentCategories.map(c => `
+        <tr>
+          <td style="font-weight:700;">${escapeHtml(c.name)}</td>
+          <td><span class="color-dot" style="background:${c.color};width:16px;height:16px;"></span></td>
+          <td style="text-align:right;white-space:nowrap;">
+            <button class="btn btn-secondary btn-sm" onclick="openIncCatModal('${c.id}')">編輯</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteIncCategory('${c.id}')">刪除</button>
+          </td>
+        </tr>
+      `).join("");
 
       // Holidays table for active year
       const yPrefix = String(state.activeYear) + "-";
@@ -1766,11 +1961,13 @@
       }
 
       const recs = yData.records.filter(r => r.date === dateStr);
+      const incs = yData.incidents.filter(r => r.date === dateStr);
+      const incCatMap = Object.fromEntries(yData.incidentCategories.map(c => [c.id, c]));
       const container = document.getElementById("dayModalRecords");
-      if (recs.length === 0) {
-        container.innerHTML = `<div style="color:var(--text-muted);font-size:0.86rem;">這天尚未登記休假。</div>`;
+      if (recs.length === 0 && incs.length === 0) {
+        container.innerHTML = `<div style="color:var(--text-muted);font-size:0.86rem;">這天尚未登記休假或事故。</div>`;
       } else {
-        container.innerHTML = recs.map(r => {
+        const leaveHtml = recs.map(r => {
           const cat = catMap[r.categoryId] || { name: "未分類", color: "#6B8EAD" };
           const gcalUrl = buildGoogleCalendarUrl(r, cat.name);
           return `
@@ -1781,40 +1978,76 @@
               </div>
               <div style="display:flex;gap:4px;">
                 <a class="btn btn-sage btn-sm" href="${gcalUrl}" target="_blank" rel="noopener" style="text-decoration:none;">＋日曆</a>
-                <button class="btn btn-secondary btn-sm" onclick="editDayRecord('${r.id}', '${dateStr}')">修改</button>
+                <button class="btn btn-secondary btn-sm" onclick="editDayRecord('${r.id}', '${dateStr}', 'leave')">修改</button>
                 <button class="btn btn-danger btn-sm" onclick="deleteRecord('${r.id}', true)">刪除</button>
               </div>
             </div>
           `;
         }).join("");
+        const incHtml = incs.map(r => {
+          const cat = incCatMap[r.categoryId] || { name: "事故", color: "#6D7B8D" };
+          return `
+            <div class="day-rec-item" style="border-style:dashed;">
+              <div>
+                <div class="cat-badge"><span class="color-dot" style="background:${cat.color};"></span>[事故] ${escapeHtml(cat.name)} <span class="pill">${SLOT_LABELS[r.slot]}</span></div>
+                ${r.note ? `<div style="font-size:0.8rem;color:var(--text-muted);margin-top:2px;">備註：${escapeHtml(r.note)}</div>` : ""}
+              </div>
+              <div style="display:flex;gap:4px;">
+                <button class="btn btn-secondary btn-sm" onclick="editDayRecord('${r.id}', '${dateStr}', 'incident')">修改</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteIncident('${r.id}', true)">刪除</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+        container.innerHTML = leaveHtml + incHtml;
       }
       openModal("dayModal");
     };
 
+    function setDayFormType(type, yData) {
+      document.getElementById("drRecordType").value = type;
+      const isInc = type === "incident";
+      document.getElementById("drTypeLeaveBtn").className = isInc ? "btn btn-secondary btn-sm" : "btn btn-primary btn-sm";
+      document.getElementById("drTypeIncBtn").className = isInc ? "btn btn-primary btn-sm" : "btn btn-secondary btn-sm";
+      document.getElementById("drCatLabel").textContent = isInc ? "事故類別" : "假別";
+      const list = isInc ? yData.incidentCategories : yData.categories;
+      document.getElementById("drCategory").innerHTML = list.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join("");
+    }
+
     function resetDayRecordForm(yData) {
       document.getElementById("drEditId").value = "";
-      document.getElementById("dayFormHeading").textContent = "＋ 新增當日休假";
+      document.getElementById("dayFormHeading").textContent = "＋ 新增當日紀錄";
       document.getElementById("drSubmitBtn").textContent = "新增紀錄";
       document.getElementById("drCancelEditBtn").classList.add("hidden");
       document.getElementById("drSlot").value = "full";
       document.getElementById("drNote").value = "";
-      const sel = document.getElementById("drCategory");
-      sel.innerHTML = yData.categories.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join("");
+      setDayFormType("leave", yData);
     }
 
-    window.editDayRecord = function (recId, dateStr) {
+    window.editDayRecord = function (recId, dateStr, type = "leave") {
       const y = Number(dateStr.slice(0, 4));
       const yData = ensureUserYear(state.activeUserId, y);
-      const r = yData.records.find(x => x.id === recId);
+      const list = type === "incident" ? yData.incidents : yData.records;
+      const r = list.find(x => x.id === recId);
       if (!r) return;
+      setDayFormType(type, yData);
       document.getElementById("drEditId").value = r.id;
-      document.getElementById("dayFormHeading").textContent = "✏️ 修改休假紀錄";
+      document.getElementById("dayFormHeading").textContent = type === "incident" ? "✏️ 修改事故紀錄" : "✏️ 修改休假紀錄";
       document.getElementById("drSubmitBtn").textContent = "儲存修改";
       document.getElementById("drCancelEditBtn").classList.remove("hidden");
       document.getElementById("drCategory").value = r.categoryId;
       document.getElementById("drSlot").value = r.slot;
       document.getElementById("drNote").value = r.note || "";
     };
+
+    document.getElementById("drTypeLeaveBtn").addEventListener("click", () => {
+      const dateStr = document.getElementById("drDate").value;
+      setDayFormType("leave", ensureUserYear(state.activeUserId, Number(dateStr.slice(0, 4))));
+    });
+    document.getElementById("drTypeIncBtn").addEventListener("click", () => {
+      const dateStr = document.getElementById("drDate").value;
+      setDayFormType("incident", ensureUserYear(state.activeUserId, Number(dateStr.slice(0, 4))));
+    });
 
     document.getElementById("drCancelEditBtn").addEventListener("click", () => {
       const dateStr = document.getElementById("drDate").value;
@@ -1825,28 +2058,42 @@
       e.preventDefault();
       const dateStr = document.getElementById("drDate").value;
       const editId = document.getElementById("drEditId").value;
+      const recType = document.getElementById("drRecordType").value;
       const categoryId = document.getElementById("drCategory").value;
       const slot = document.getElementById("drSlot").value;
       const note = document.getElementById("drNote").value.trim();
       const yData = ensureUserYear(state.activeUserId, Number(dateStr.slice(0, 4)));
 
-      if (hasSlotConflict(yData.records, dateStr, slot, editId || null)) {
-        showToast("此日期該時段已有休假紀錄，請調整時段！");
+      const targetArr = recType === "incident" ? yData.incidents : yData.records;
+      if (hasSlotConflict(targetArr, dateStr, slot, editId || null)) {
+        showToast("此日期該時段已有相同類型紀錄，請調整時段！");
         return;
       }
 
       if (editId) {
-        const idx = yData.records.findIndex(r => r.id === editId);
-        if (idx !== -1) yData.records[idx] = { ...yData.records[idx], categoryId, slot, note };
-        showToast("已更新休假紀錄");
+        const idx = targetArr.findIndex(r => r.id === editId);
+        if (idx !== -1) targetArr[idx] = { ...targetArr[idx], categoryId, slot, note };
+        showToast("已更新紀錄");
       } else {
-        yData.records.push({ id: "rec_" + uid(), date: dateStr, categoryId, slot, note });
-        showToast("已新增休假紀錄");
+        targetArr.push({ id: (recType === "incident" ? "inc_" : "rec_") + uid(), date: dateStr, categoryId, slot, note });
+        showToast("已新增紀錄");
       }
       saveState();
       renderAll();
       openDayModal(dateStr);
     });
+
+    window.deleteIncident = function (incId, refreshModal = false) {
+      if (!confirm("確定要刪除這筆事故紀錄嗎？")) return;
+      const yData = getCurrentYearData();
+      const target = yData.incidents.find(r => r.id === incId);
+      const dateStr = target?.date;
+      yData.incidents = yData.incidents.filter(r => r.id !== incId);
+      saveState();
+      renderAll();
+      showToast("已刪除事故紀錄");
+      if (refreshModal && dateStr) openDayModal(dateStr);
+    };
 
     window.deleteRecord = function (recId, refreshModal = false) {
       if (!confirm("確定要刪除這筆休假紀錄嗎？")) return;
@@ -1875,6 +2122,7 @@
       e.preventDefault();
       const startStr = document.getElementById("qaStartDate").value;
       const endStr = document.getElementById("qaEndDate").value;
+      const mode = document.getElementById("qaMode").value;
       const categoryId = document.getElementById("qaCategory").value;
       const note = document.getElementById("qaNote").value.trim();
 
@@ -1896,17 +2144,29 @@
       items.forEach(it => {
         const y = Number(it.date.slice(0, 4));
         const yData = ensureUserYear(state.activeUserId, y);
-        if (hasSlotConflict(yData.records, it.date, it.slot)) {
-          skipped++;
-          return;
+        if (mode === "incident") {
+          if (hasSlotConflict(yData.incidents, it.date, it.slot)) {
+            skipped++;
+            return;
+          }
+          if (!yData.incidentCategories.some(c => c.id === categoryId)) {
+            const srcCat = getCurrentYearData().incidentCategories.find(c => c.id === categoryId);
+            if (srcCat) yData.incidentCategories.push({ ...srcCat });
+          }
+          yData.incidents.push({ id: "inc_" + uid(), date: it.date, categoryId, slot: it.slot, note });
+          added++;
+        } else {
+          if (hasSlotConflict(yData.records, it.date, it.slot)) {
+            skipped++;
+            return;
+          }
+          if (!yData.categories.some(c => c.id === categoryId)) {
+            const srcCat = getCurrentYearData().categories.find(c => c.id === categoryId);
+            if (srcCat) yData.categories.push({ ...srcCat, carryOver: 0 });
+          }
+          yData.records.push({ id: "rec_" + uid(), date: it.date, categoryId, slot: it.slot, note });
+          added++;
         }
-        // Ensure category exists in target year if spanning across years
-        if (!yData.categories.some(c => c.id === categoryId)) {
-          const srcCat = getCurrentYearData().categories.find(c => c.id === categoryId);
-          if (srcCat) yData.categories.push({ ...srcCat, carryOver: 0 });
-        }
-        yData.records.push({ id: "rec_" + uid(), date: it.date, categoryId, slot: it.slot, note });
-        added++;
       });
 
       saveState();
@@ -2193,6 +2453,70 @@
         if (tab === "calendar") renderCalendar();
       });
     });
+
+    document.getElementById("qaModeLeaveBtn").addEventListener("click", () => {
+      document.getElementById("qaMode").value = "leave";
+      document.getElementById("qaModeLeaveBtn").className = "btn btn-primary btn-sm";
+      document.getElementById("qaModeIncidentBtn").className = "btn btn-secondary btn-sm";
+      renderDashboard();
+    });
+    document.getElementById("qaModeIncidentBtn").addEventListener("click", () => {
+      document.getElementById("qaMode").value = "incident";
+      document.getElementById("qaModeIncidentBtn").className = "btn btn-primary btn-sm";
+      document.getElementById("qaModeLeaveBtn").className = "btn btn-secondary btn-sm";
+      renderDashboard();
+    });
+    document.getElementById("dashGoIncSettingsBtn").addEventListener("click", () => {
+      document.querySelector('.tab-btn[data-tab="settings"]').click();
+    });
+    document.getElementById("filterIncCatSelect").addEventListener("change", renderRecordsTable);
+
+    window.openIncCatModal = function (id = null) {
+      const yData = getCurrentYearData();
+      if (id) {
+        const c = yData.incidentCategories.find(x => x.id === id);
+        if (!c) return;
+        document.getElementById("incCatModalTitle").textContent = "編輯事故類別";
+        document.getElementById("incCatEditId").value = c.id;
+        document.getElementById("incCatNameInput").value = c.name;
+        document.getElementById("incCatColorInput").value = c.color || "#6D7B8D";
+      } else {
+        document.getElementById("incCatModalTitle").textContent = "新增事故類別";
+        document.getElementById("incCatEditId").value = "";
+        document.getElementById("incCatNameInput").value = "";
+        document.getElementById("incCatColorInput").value = "#6D7B8D";
+      }
+      openModal("incCatModal");
+    };
+    document.getElementById("addIncCatBtn").addEventListener("click", () => openIncCatModal(null));
+    document.getElementById("incCatForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const yData = getCurrentYearData();
+      const editId = document.getElementById("incCatEditId").value;
+      const obj = {
+        name: document.getElementById("incCatNameInput").value.trim(),
+        color: document.getElementById("incCatColorInput").value
+      };
+      if (editId) {
+        const idx = yData.incidentCategories.findIndex(c => c.id === editId);
+        if (idx !== -1) yData.incidentCategories[idx] = { ...yData.incidentCategories[idx], ...obj };
+        showToast("已更新事故類別");
+      } else {
+        yData.incidentCategories.push({ id: "inc_cat_" + uid(), ...obj });
+        showToast("已新增事故類別");
+      }
+      saveState();
+      closeModal("incCatModal");
+      renderAll();
+    });
+    window.deleteIncCategory = function (id) {
+      const yData = getCurrentYearData();
+      if (!confirm("確定刪除此事故類別嗎？")) return;
+      yData.incidentCategories = yData.incidentCategories.filter(c => c.id !== id);
+      saveState();
+      renderAll();
+      showToast("已刪除事故類別");
+    };
 
     document.getElementById("dashGoSettingsBtn").addEventListener("click", () => {
       document.querySelector('.tab-btn[data-tab="settings"]').click();
